@@ -16,6 +16,8 @@ void draw()
 {
   manager.display();
   manager.update();
+  fill(255);
+  text( ""+manager.data.theCharacter.position, 50, 50 );
 }
 
 void keyPressed()   {  manager.keyReact(true);   }

@@ -3,6 +3,7 @@ class LockpickState implements GameState
   Button backButton;
   Bar bar;
   LockPick lockpick;
+  int exitLockpick = millis() + 1000;
 
   LockpickState( GameData data )
   {
@@ -23,8 +24,18 @@ class LockpickState implements GameState
 
   void update(GameData data)
   {
-    bar.update();
-    lockpick.update();
+    if(bar.percentComplete < bar.goal)
+    {
+      bar.update(data);
+      lockpick.update();
+    }
+    else
+    {
+      if(millis() > exitLockpick)
+      {
+        changeState(manager, manager.previousState);
+      }
+    }
   }
   void display(GameData data)
   {
@@ -92,7 +103,7 @@ class LockpickState implements GameState
       noStroke();
       rect(data.cartWidth/2, yPos, 50, 60);
     }
-    void update()
+    void update(GameData data)
     {
       if (millis() > nextTick)
       {
@@ -100,6 +111,11 @@ class LockpickState implements GameState
         if( lockpick.yPos <= yPos+barrier && lockpick.yPos >= yPos-barrier)
         {
           percentComplete = min(percentComplete+1, 100);
+          if(percentComplete >= goal)
+          {
+            data.sfx.get("lock").play();
+            exitLockpick = millis() + 1000;
+          }
         }
         else
         {

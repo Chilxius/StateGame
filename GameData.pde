@@ -119,7 +119,7 @@ class GameData
   private void loadSounds( PApplet applet )
   {
     sfx.put( "jiggle", new SoundFile(applet, "jiggle.mp3") );
-    sfx.put( "door", new SoundFile(applet, "door.mp3") );
+    sfx.put( "door", new SoundFile(applet, "door.wav") );
     sfx.put( "lock", new SoundFile(applet, "lock.mp3") );
     sfx.put( "chest", new SoundFile(applet, "chest.mp3") );
   }

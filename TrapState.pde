@@ -89,6 +89,7 @@ class TrapState implements GameState
       if(i == 3 && !pickedOption) { return; }
         
       //Ensures the other buttons doesn't get click later
+      if(pickedOption) { i = 3; }
       
       Button b = buttons.get(i);
       if(b.isButtonUsed(pressed, manager.data.mX(), manager.data.mY()))

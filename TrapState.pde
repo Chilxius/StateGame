@@ -82,10 +82,13 @@ class TrapState implements GameState
   {
     for(int i = 0; i < buttons.size(); i++)
     {
-      if(i == 2 && noItem) //Ensures the use item button can't be used when you have zero items
-        { continue; }
-      if(i == 3 && !pickedOption) //Ensures the continue button doesn't get click too early
-        { return; }
+      //Ensures the use item button can't be used when you have zero items
+      if(i == 2 && noItem) { continue; }
+      
+      //Ensures the continue button doesn't get click too early
+      if(i == 3 && !pickedOption) { return; }
+        
+      //Ensures the other buttons doesn't get click later
       
       Button b = buttons.get(i);
       if(b.isButtonUsed(pressed, manager.data.mX(), manager.data.mY()))

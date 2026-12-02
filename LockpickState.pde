@@ -73,25 +73,40 @@ class LockpickState implements GameState
   class Bar
   {
     float yPos = 450;
-    float barSize = 60;
+    float barSize = 75;
     int difficulty = 1;
     float targetNode = random(175, 725);
     float spd = 0;
-    float acc = 0.2;
+    float acc = 0.05*difficulty;
     float friction = 0.96;
     float percentComplete = 0;
+    int nextTick = millis() + 50 *difficulty;
     int nextChange = millis() +200;
     float barrier = barSize/2;
+    int goal = 100;
 
     void display(GameData data)
     {
       rectMode(CENTER);
-      fill(255 - percentComplete*25.6, percentComplete*25.6, 0);
+      fill(255 - percentComplete*2.56, percentComplete*2.56, 0);
       noStroke();
       rect(data.cartWidth/2, yPos, 50, 60);
     }
     void update()
     {
+      if (millis() > nextTick)
+      {
+        nextTick += 100;
+        if( lockpick.yPos <= yPos+barrier && lockpick.yPos >= yPos-barrier)
+        {
+          percentComplete = min(percentComplete+1, 100);
+        }
+        else
+        {
+          percentComplete = max(percentComplete-1, 0);
+        }
+        
+      }
       if (millis() > nextChange)
       {
         nextChange = millis() + 2000;
@@ -155,7 +170,6 @@ class LockpickState implements GameState
       noFill();
       noStroke();
       image(data.lockPick, data.cartWidth/2, yPos);
-      //line();
     }
   }
 }

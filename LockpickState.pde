@@ -77,8 +77,8 @@ class LockpickState implements GameState
     int difficulty = 1;
     float targetNode = random(175, 725);
     float spd = 0;
-    float acc = 0.24;
-    float friction = 0.97;
+    float acc = 0.2;
+    float friction = 0.96;
     float percentComplete = 0;
     int nextChange = millis() +200;
     float barrier = barSize/2;
@@ -126,7 +126,7 @@ class LockpickState implements GameState
     float yPos = 450;
     float spd = 0;
     float acc = 0.14;
-    float friction = 0.8;
+    float friction = 0.97;
     boolean goUp = false;
 
     void update()
@@ -147,6 +147,7 @@ class LockpickState implements GameState
       }
       else
         spd += acc;
+      spd *= friction;
       yPos += spd;
     }
     void display(GameData data)

@@ -113,7 +113,8 @@ class LockpickState implements GameState
           percentComplete = min(percentComplete+1, 100);
           if(percentComplete >= goal)
           {
-            data.sfx.get("door").play();
+            data.sfx.get("lock").play();
+            exitLockpick = millis() + 1000;
           }
         }
         else

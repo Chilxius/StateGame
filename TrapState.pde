@@ -4,12 +4,20 @@ class TrapState implements GameState
   //Options are Attempt to jump over/Avoid, Attempt to run away, Attempt to use item
   //Outcomes are Successed or Failed to traverse the trap (Failed meaning you got damaged)
   ArrayList<Button> buttons = new ArrayList<Button>();
-  boolean pickedOption = false;
+  
+  boolean pickedOption = false; //Check for picked a option and clear the trap if so
+  boolean damaged = false; //Check damage for outcome screen
+  boolean noItem = false; //Check to make the third button unuseable
+  boolean run = false; //Check for picked second option and trap won't be cleared if so
+  
+  //For knowing what item is used and what trap is active
+  String item;
+  String trap;
+  
+  //Clarity Variables
   String action = "avoid";
-  boolean noItem = false;
   int lHeight, lWidth;
   PImage trapPic;
-  String item;
   
   TrapState(GameData data, char code)
   {
@@ -49,6 +57,20 @@ class TrapState implements GameState
     else
     {
       buttons.get(buttons.size() - 1).drawButton();
+      textAlign(CENTER, CENTER);
+      textSize(50);
+      fill(255);
+      if(damaged)
+      {
+        text("You slipped up and you took Five damaged", lWidth/2, lHeight/2);
+      }
+      else
+      {
+        if(!run)
+          { text("You successfully passed the trap!", lWidth/2, lHeight/2); }
+        else
+          { text("You successfully ran away from the trap!", lWidth/2, lHeight/2); }
+      }
     }
     
     pop();
@@ -61,29 +83,28 @@ class TrapState implements GameState
     for(int i = 0; i < buttons.size(); i++)
     {
       if(i == 2 && noItem) //Ensures the use item button can't be used when you have zero items
-      {
-        i += 1;
-      }
+        { continue; }
       if(i == 3 && !pickedOption) //Ensures the continue button doesn't get click too early
-      {
-        return;
-      }
+        { return; }
       
       Button b = buttons.get(i);
       if(b.isButtonUsed(pressed, manager.data.mX(), manager.data.mY()))
       {
         if(i == 0)
         {
-          //if(random()*10 < 9) {}
+          if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           pickedOption = true; 
         }
         else if(i == 1)
         {
-          //if(random()*10 < 8)
+          if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
+          manager.data.theCharacter.position.set(manager.data.previousPosition);
           pickedOption = true;
+          run = true;
         }
         else if(i == 2)
         {
+          if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           manager.data.theCharacter.useItem(item);
           pickedOption = true;
         }
@@ -92,10 +113,12 @@ class TrapState implements GameState
       }
     }
     
-    if (pickedOption)
+    if (pickedOption && !run)
     {
       manager.data.map.tiles[(int) manager.data.theCharacter.position.x][(int) manager.data.theCharacter.position.y].clearTile();
     }
+    
+    return;
   }
   
   void changeState( StateManager manager, GameState newState ) { manager.setState(newState); }
@@ -103,13 +126,13 @@ class TrapState implements GameState
   void pickTrap(GameData data, char code)
   {
     if(code == '^') 
-      {trapPic = data.trapPics.get("spike"); action = "jump over"; item = "rope";}
+      {trapPic = data.trapPics.get("spike"); action = "jump over"; item = "rope"; trap = "spike";}
     else if(code == '~')      
-      {trapPic = data.trapPics.get("snake"); action = "jump over"; item = "rat";}
+      {trapPic = data.trapPics.get("snake"); action = "jump over"; item = "rat"; trap = "snake";}
     else if(code == '*') 
-      {trapPic = data.trapPics.get("rock"); item = "mattock";}
+      {trapPic = data.trapPics.get("rock"); item = "mattock"; trap = "rock";}
     else                 
-      {trapPic = data.trapPics.get("darts"); item = "antidote";}
+      {trapPic = data.trapPics.get("darts"); item = "antidote"; trap = "darts";}
     
     trapPic.resize(lWidth-100, lHeight-300);
   }

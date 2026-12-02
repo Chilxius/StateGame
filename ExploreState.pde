@@ -196,6 +196,7 @@ class ExploreState implements GameState
       
       if( manager.data.map.tiles[int(destPos.x)][int(destPos.y)].isTrap() )
       {
+        manager.data.previousPosition = new PVector( manager.data.character().position.x, manager.data.character().position.y );
         manager.data.character().position = destPos;
         manager.data.trapType = manager.data.map.tiles[int(destPos.x)][int(destPos.y)].code;
         changeState( manager, new TrapState(manager.data, manager.data.trapType) );

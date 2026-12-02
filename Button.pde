@@ -71,21 +71,6 @@ class Button
     text(text, xPos, yPos);
   }
   
-  //Check for if the button is under the mouse
-  //boolean isButtonUnderMouse()
-  //{
-  //  //Check for if mouse inside the boundaries of a button object
-  //  if((mouseX > xPos - (bWidth/2) && mouseX < xPos + (bWidth/2)) &&
-  //     (mouseY > yPos - (bHeight/2) && mouseY < yPos + (bHeight/2)))
-  //  {
-  //    return true;
-  //  }
-  //  else
-  //  {
-  //    return false;
-  //  }
-  //}
-  
   //New version that works with scaling
   boolean isButtonUnderMouse( float mx, float my )
   {

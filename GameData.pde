@@ -29,6 +29,7 @@ class GameData
   
   //Temp logic for traps
   char trapType = ' ';
+  PVector previousPosition; //For 'backing up'
   
   //Data for monsters, organized by difficulty level
   HashMap<Integer,ArrayList<Monster>> monsterList;

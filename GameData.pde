@@ -34,9 +34,13 @@ class GameData
   //Data for monsters, organized by difficulty level
   HashMap<Integer,ArrayList<Monster>> monsterList;
   
-  GameData()
+  //Data for sounds
+  HashMap<String,SoundFile> sfx = new HashMap<String,SoundFile>();
+  
+  GameData( PApplet applet )
   {
     loadImages();
+    loadSounds(applet);
     
     theCharacter = new Character();     //Creates character, which is shared across all states
     monsterList = dao.getMonsterData(); //Uses the DAO to load monster data from file
@@ -110,6 +114,14 @@ class GameData
     creditPics.get( "carter" ).resize(100,0);
     creditPics.put( "lillian", loadImage("DarkAngler.png") );
     creditPics.get( "lillian" ).resize(100,0);
+  }
+  
+  private void loadSounds( PApplet applet )
+  {
+    sfx.put( "jiggle", new SoundFile(applet, "jiggle.mp3") );
+    sfx.put( "door", new SoundFile(applet, "door.mp3") );
+    sfx.put( "lock", new SoundFile(applet, "lock.mp3") );
+    sfx.put( "chest", new SoundFile(applet, "chest.mp3") );
   }
   
   public PVector charPos()

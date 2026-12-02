@@ -132,31 +132,35 @@ class ExploreState implements GameState
       data.theCharacter.getItem("mattock");
       ghostImages.add( new GhostImage(data, "mattock", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
-    if( t.code == ']' )
+    else if( t.code == ']' )
     {
       data.theCharacter.getItem("rope");
       ghostImages.add( new GhostImage(data, "rope", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
-    if( t.code == '{' )
+    else if( t.code == '{' )
     {
       data.theCharacter.getItem("antidote");
       ghostImages.add( new GhostImage(data, "antidote", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
-    if( t.code == '}' )
+    else if( t.code == '}' )
     {
       data.theCharacter.getItem("rat");
       ghostImages.add( new GhostImage(data, "rat", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
-    if( t.code == '(' )
+    else if( t.code == '(' )
     {
       data.theCharacter.getItem("lockpick");
       ghostImages.add( new GhostImage(data, "lockpick", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
-    if( t.code == ')' )
+    else if( t.code == ')' )
     {
       data.theCharacter.getItem("sword");
       ghostImages.add( new GhostImage(data, "sword", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
+    else
+      return;
+      
+    data.sfx.get("chest").play();
   }
   
   private void interactWith( GameData d, int x, int y, int mx, int my, char code )

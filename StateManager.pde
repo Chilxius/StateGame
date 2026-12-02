@@ -16,9 +16,9 @@ class StateManager
   GameState state;
   GameState previousState;
   
-  StateManager()
+  StateManager( PApplet applet )
   {
-    data = new GameData();
+    data = new GameData( applet );
     
     state = new IntroScreenState( data );
     //state = new CharacterEditorState();
@@ -26,6 +26,11 @@ class StateManager
     //state = new ExploreState( data );
     //state = new MenuState();
     //state = new TrapState( data );
+  }
+  
+  public void loadSounds( PApplet applet )
+  {
+    data.loadSounds( applet );
   }
   
   void display()

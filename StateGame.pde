@@ -1,4 +1,6 @@
 //Big Game with State
+import processing.sound.*;
+
 StateManager manager;
 DataAccessObject dao;
 
@@ -7,7 +9,7 @@ void setup()
   fullScreen();
   imageMode(CENTER);
   dao = new DataAccessObject();
-  manager = new StateManager();
+  manager = new StateManager(this);
 }
 
 void draw()

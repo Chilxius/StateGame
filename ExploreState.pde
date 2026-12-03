@@ -52,13 +52,13 @@ class ExploreState implements GameState
   
   void keyReact( StateManager manager, boolean pressed )
   {
-    //TESING ONLY
-    if( pressed && key == '1' )
-      manager.data.sfx.get("door").play();
-    if( pressed && key == '2' )
-      manager.data.sfx.get("jiggle").play();
-    if( pressed && key == '3' )
-      manager.data.sfx.get("lock").play();
+    ////TESTING ONLY
+    //if( pressed && key == '1' )
+    //  manager.data.sfx.get("door").play();
+    //if( pressed && key == '2' )
+    //  manager.data.sfx.get("jiggle").play();
+    //if( pressed && key == '3' )
+    //  manager.data.sfx.get("lock").play();
     
     //Convert arrows to keys
     if( key == CODED )
@@ -203,7 +203,7 @@ class ExploreState implements GameState
     {
       if( manager.data.map.tiles[int(destPos.x)][int(destPos.y)].isButton() )
       {
-        manager.data.map.openMatchingDoor( destPos );
+        manager.data.map.openMatchingDoor( manager.data, destPos );
       }
       
       if( manager.data.map.tiles[int(destPos.x)][int(destPos.y)].isTrap() )

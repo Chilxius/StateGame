@@ -35,8 +35,41 @@ class Tile
     else if( c >= 97 && c <= 122 )
     {
       tileColor = color(100);
-      tileImage = images.get("stone button");
-      clearedImage = images.get("pushed stone button");
+      if( c == 97 )
+      {
+        tileImage = images.get("red button");
+        clearedImage = images.get("pushed red button");
+      }
+      else if( c == 98 )
+      {
+        tileImage = images.get("yellow button");
+        clearedImage = images.get("pushed yellow button");
+      }
+      else if( c == 99 )
+      {
+        tileImage = images.get("green button");
+        clearedImage = images.get("pushed green button");
+      }
+      else if( c == 100 )
+      {
+        tileImage = images.get("blue button");
+        clearedImage = images.get("pushed blue button");
+      }
+      else if( c == 101 )
+      {
+        tileImage = images.get("purple button");
+        clearedImage = images.get("pushed purple button");
+      }
+      else if( c < 116 )
+      {
+        tileImage = images.get("wood button");
+        clearedImage = images.get("pushed wood button");
+      }
+      else
+      {
+        tileImage = images.get("stone button");
+        clearedImage = images.get("pushed stone button");
+      }
       pathable = true;
     }
     else if( c == '[' || c == ']' || c == '{' || c == '}' || c == '(' )

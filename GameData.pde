@@ -73,6 +73,16 @@ class GameData
     mapImages.put( "pushed stone button", loadImage( "buttonStonePressed.png" ) );
     mapImages.put( "wood button", loadImage( "buttonWood.png" ) );
     mapImages.put( "pushed wood button", loadImage( "buttonWoodPressed.png" ) );
+    mapImages.put( "red button", loadImage( "buttonRed.png" ) );
+    mapImages.put( "pushed red button", loadImage( "buttonRedPressed.png" ) );
+    mapImages.put( "yellow button", loadImage( "buttonYellow.png" ) );
+    mapImages.put( "pushed yellow button", loadImage( "buttonYellowPressed.png" ) );
+    mapImages.put( "green button", loadImage( "buttonGreen.png" ) );
+    mapImages.put( "pushed green button", loadImage( "buttonGreenPressed.png" ) );
+    mapImages.put( "blue button", loadImage( "buttonBlue.png" ) );
+    mapImages.put( "pushed blue button", loadImage( "buttonBluePressed.png" ) );
+    mapImages.put( "purple button", loadImage( "buttonPurple.png" ) );
+    mapImages.put( "pushed purple button", loadImage( "buttonPurplePressed.png" ) );
     mapImages.put( "portcullis", loadImage( "portcullis.png" ) );
     mapImages.put( "chest", loadImage( "chestSilver.png" ) );
     mapImages.put( "gold chest", loadImage( "goldChestClosed.png" ) );
@@ -122,6 +132,7 @@ class GameData
     sfx.put( "door", new SoundFile(applet, "door.wav") );
     sfx.put( "lock", new SoundFile(applet, "lock.mp3") );
     sfx.put( "chest", new SoundFile(applet, "chest.mp3") );
+    sfx.put( "button", new SoundFile(applet, "button.mp3") );
   }
   
   public PVector charPos()

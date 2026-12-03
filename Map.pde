@@ -29,15 +29,18 @@ class Map
     pop();
   }
   
-  public void openMatchingDoor( PVector pos )
+  public void openMatchingDoor( GameData data, PVector pos )
   {
     char clearCode = char(int(tiles[int(pos.x)][int(pos.y)].code) - 32);
     for( int i = 0; i < 100; i++ )
       for( int j = 0; j < 100; j++ )
         if( tiles[i][j].code == clearCode )
         {
+          if( tiles[i][j].cleared ) //keep from clicking already pressed buttons
+            continue;
           tiles[i][j].clearTile();
           tiles[int(pos.x)][int(pos.y)].clearTile();
+          data.sfx.get("button").play();
           //return; //only triggers one
         }
   }

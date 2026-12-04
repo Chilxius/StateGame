@@ -1,6 +1,7 @@
 class LockpickState implements GameState
 {
   Button backButton;
+  Button lockpickButton;
   Bar bar;
   LockPick lockpick;
   int exitLockpick = millis() + 1000;
@@ -18,6 +19,7 @@ class LockpickState implements GameState
     lockpick = new LockPick();
 
     backButton = new Button("Back", data.cartWidth/10, data.cartHeight/10, 150, 100);
+    lockpickButton = new Button("Lockpick " + manager.data.theCharacter.item.get("lockpick"), data.cartWidth-100, data.cartHeight/2, 120,100);
 
     pop();
   }
@@ -57,6 +59,7 @@ class LockpickState implements GameState
 
     noStroke();
     backButton.drawButton();
+    lockpickButton.drawButton();
 
     pop();
   }
@@ -71,6 +74,11 @@ class LockpickState implements GameState
     {
       manager.data.theCharacter.setPosition(manager.data.previousPosition);
       changeState(manager, manager.previousState);
+    }
+    if (lockpickButton.isButtonUsed(pressed, manager.data.mX(), manager.data.mY()))
+    {
+      if(manager.data.theCharacter.hasItem("lockpick"))
+        manager.data.theCharacter.useItem("lockpick");
     }
       
   }
@@ -88,8 +96,8 @@ class LockpickState implements GameState
   class Bar
   {
     float yPos = 450;
-    float barSize = 75;
     int difficulty = (manager.data.dangerLevel()/2)+1;
+    float barSize = 80-(difficulty*2);
     float targetNode = random(175, 725);
     float spd = 0;
     float acc = 0.05*difficulty;
@@ -102,17 +110,17 @@ class LockpickState implements GameState
 
     void display(GameData data)
     {
-      rectMode(CENTER);
-      fill(255 - percentComplete*2.56, percentComplete*2.56, 0);
-      noStroke();
-      rect(data.cartWidth/2, yPos, 50, 60);
-      
       //TESTING ONLY
       background(0);
       fill(255);
       text( percentComplete, 50, 300 );
       text( "Increase: " + (2), 50, 400 );
       text( "Decrease: " + ((1*difficulty)), 50, 500 );
+      
+      rectMode(CENTER);
+      fill(255 - percentComplete*2.56, percentComplete*2.56, 0);
+      noStroke();
+      rect(data.cartWidth/2, yPos, 50, 60);
     }
     void update(GameData data)
     {

@@ -89,7 +89,7 @@ class LockpickState implements GameState
   {
     float yPos = 450;
     float barSize = 75;
-    int difficulty = 1;
+    int difficulty = (manager.data.dangerLevel()/2)+1;
     float targetNode = random(175, 725);
     float spd = 0;
     float acc = 0.05*difficulty;
@@ -111,10 +111,10 @@ class LockpickState implements GameState
     {
       if (millis() > nextTick)
       {
-        nextTick += 100;
+        nextTick += 50*difficulty;
         if( lockpick.yPos <= yPos+barrier && lockpick.yPos >= yPos-barrier)
         {
-          percentComplete = min(percentComplete+1, 100);
+          percentComplete = min(percentComplete+2, 100);
           if(percentComplete >= goal)
           {
             data.sfx.get("lock").play();
@@ -125,7 +125,7 @@ class LockpickState implements GameState
         }
         else
         {
-          percentComplete = max(percentComplete-1, 0);
+          percentComplete = max(percentComplete-(1*difficulty), 0);
         }
         
       }

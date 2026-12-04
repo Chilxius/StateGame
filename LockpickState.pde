@@ -106,6 +106,13 @@ class LockpickState implements GameState
       fill(255 - percentComplete*2.56, percentComplete*2.56, 0);
       noStroke();
       rect(data.cartWidth/2, yPos, 50, 60);
+      
+      //TESTING ONLY
+      background(0);
+      fill(255);
+      text( percentComplete, 50, 300 );
+      text( "Increase: " + (2), 50, 400 );
+      text( "Decrease: " + ((1*difficulty)), 50, 500 );
     }
     void update(GameData data)
     {

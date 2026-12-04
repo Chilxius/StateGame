@@ -109,10 +109,10 @@ class GameData
     trapPics.put( "rock",  loadImage( "trapRock.png" ) );
     trapPics.put( "darts", loadImage( "trapPoison.png" ) );
     trapPics.put( "snake", loadImage( "trapSnake.png" ) );
-    trapPics.put( "spikeDone", loadImage( "trapPitDone.png" ) );
-    trapPics.put( "rockDone",  loadImage( "trapRockDone.png" ) );
-    trapPics.put( "dartsDone", loadImage( "trapPoisonDone.png" ) );
-    trapPics.put( "snakeDone", loadImage( "trapSnakeDone.png" ) );
+    trapPics.put( "spikeDone", loadImage( "trapPitDone.png.png" ) );
+    trapPics.put( "rockDone",  loadImage( "trapRockDone.png.png" ) );
+    trapPics.put( "dartsDone", loadImage( "trapPoisonDone.png.png" ) );
+    trapPics.put( "snakeDone", loadImage( "trapSnakeDone.png.png" ) );
     
     introPic = loadImage( "fatRat.png" );
     menuPic = loadImage( "whiteRat.png" );          menuPic.resize(100,0);
@@ -217,6 +217,7 @@ class GameData
     return mouseY / scaleY;
   }
   
+  //Returns a value between 1 and 10 (inclusive)
   public int dangerLevel()
   {
     return 1 + (int(theCharacter.position.x + theCharacter.position.y))/20;

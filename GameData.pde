@@ -217,6 +217,11 @@ class GameData
     return mouseY / scaleY;
   }
   
+  public int dangerLevel()
+  {
+    return int(theCharacter.position.x + theCharacter.position.y);
+  }
+  
   //************************************//
   //************************************//
 }

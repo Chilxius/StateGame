@@ -177,8 +177,12 @@ class ExploreState implements GameState
     //send that game the coordiantes so it can clear the tile
     //println( code + " " + x + ":" + y + "   " + mx + ":" + my );
     
-    if( code == '@' )
-      changeState( manager, new LockpickState(manager.data) );
+    if( code == '@'  && !d.map.tiles[mx][my].cleared )
+    {   
+      d.previousPosition =     new PVector( x, y );
+      d.character().position = new PVector( mx, my );
+      changeState( manager, new LockpickState(d) );
+    }
       
     //if( code == '[' && x == mx && y == my )
     //  println("FOUND LOCKPICK");

@@ -21,6 +21,7 @@ class Tile
     else if( c == '@' )
     {
       tileColor = color(100);
+      cleared = false;
       tileImage = images.get("door");
       clearedImage = images.get("door frame");
       pathable = false;

@@ -4,14 +4,14 @@ class TrapState implements GameState
   ArrayList<Button> buttons = new ArrayList<Button>();
   boolean pickedOption, damaged, noItem, run;
   String action = "avoid", item;
+  PImage trapPic, outcomePic;
   int lHeight, lWidth;
-  PImage trapPic;
   
   //Constructor
   TrapState(GameData data, char code)
   {
     lWidth = data.lilWidth; lHeight = data.lilHeight;
-    pickTrap(data, code);
+    pickTrap(data, code); pickOutcome(data, code);
     
     buttons.add(new Button("Attempt to " + action, 289, lHeight - 154, (lWidth - 100)/3, 190));
     buttons.add(new Button("Attempt to run away", 768, lHeight - 154, (lWidth - 100)/3, 190));
@@ -45,18 +45,15 @@ class TrapState implements GameState
     }
     else
     {
+      //image(outcomePic, lWidth/2, lHeight/2 - 100);
       buttons.get(buttons.size() - 1).drawButton();
       textAlign(CENTER, CENTER);
       textSize(50);
       fill(255);
-      if(damaged)
-      {
-        text("You slipped up and you took Five damaged", lWidth/2, lHeight/2);
-      }
+      if(damaged) { text("You slipped up and you took Five damaged", lWidth/2, lHeight/2); }
       else
       {
-        if(!run) { text("You successfully passed the trap!", lWidth/2, lHeight/2);        }
-        else     { text("You successfully ran away from the trap!", lWidth/2, lHeight/2); }
+        if(!run) { text("You successfully passed the trap!", lWidth/2, lHeight/2); }
       }
     }
     
@@ -86,7 +83,7 @@ class TrapState implements GameState
           if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           manager.data.theCharacter.position.set(manager.data.previousPosition);
           pickedOption = true;
-          run = true;
+          changeState(manager, manager.previousState);
         }
         else if(i == 2)
         {
@@ -120,5 +117,15 @@ class TrapState implements GameState
       {trapPic = data.trapPics.get("darts"); item = "antidote";}
     
     trapPic.resize(lWidth-100, lHeight-300);
+  }
+  
+  private void pickOutcome(GameData data, char code)
+  {
+    if(code == '^')      {outcomePic = data.trapPics.get("spikeDone");}
+    else if(code == '~') {outcomePic = data.trapPics.get("snakeDone");}
+    else if(code == '*') {outcomePic = data.trapPics.get("rockDone"); }
+    else                 {outcomePic = data.trapPics.get("dartsDone");}
+    
+    //outcomePic.resize(lWidth-100, lHeight-300);
   }
 }

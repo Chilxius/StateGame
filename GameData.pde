@@ -44,7 +44,7 @@ class GameData
     loadSounds(applet);
     
     theCharacter = new Character();     //Creates character, which is shared across all states
-    monsterList = dao.getMonsterData(); //Uses the DAO to load monster data from file
+    monsterList = dao.getMonsterData( monsterPics ); //Uses the DAO to load monster data from file
 
     map = new Map(mapImages);
   }
@@ -117,8 +117,48 @@ class GameData
     trapPics.put( "dartsDone", loadImage( "trapPoisonDone.png.png" ) );
     trapPics.put( "snakeDone", loadImage( "trapSnakeDone.png.png" ) );
     
-    monsterPics.put( "rat", loadImage( "rat.png" ) );
-    monsterPics.put( "skeleton", loadImage( "Skeleton.png" ) );
+    monsterPics.put( "error", errorPic );
+    monsterPics.put( "rat",            loadImage( "rat.png" ) );
+    monsterPics.put( "black rat",      loadImage( "DarkRat.png" ) );
+    monsterPics.put( "ghost rat",      loadImage( "abyssRat.png" ) );
+    monsterPics.put( "big rat",        loadImage( "bigBrownRat.png" ) );
+    monsterPics.put( "big black rat",  loadImage( "bigDarkRat.png" ) );
+    monsterPics.put( "skeleton",       loadImage( "Skeleton.png" ) );
+    monsterPics.put( "black skeleton", loadImage( "DarkScimitarSkeleton.png" ) );
+    monsterPics.put( "gold skeleton",  loadImage( "GoldRubySkeleton.png" ) );
+    monsterPics.put( "bandit",         loadImage( "bandit.png" ) );
+    monsterPics.put( "bandit mage",    loadImage( "banditMage.png" ) );
+    monsterPics.put( "bandit boss",    loadImage( "banditBoss.png" ) );
+    monsterPics.put( "red slime",      loadImage( "RedSlime.png" ) );
+    monsterPics.put( "blue slime",     loadImage( "BlueSlime.png" ) );
+    monsterPics.put( "orange slime",   loadImage( "OrangeSlime.png" ) );
+    monsterPics.put( "purple slime",   loadImage( "PurpleSlime.png" ) );
+    monsterPics.put( "yellow slime",   loadImage( "YellowSlime.png" ) );
+    monsterPics.put( "werewolf",       loadImage( "BrownWerewolf.png" ) );
+    monsterPics.put( "gray werewolf",  loadImage( "GreyWerewolf.png" ) );
+    monsterPics.put( "white werewolf", loadImage( "WhiteWerewolf.png" ) );
+    monsterPics.put( "black werewolf", loadImage( "DarkWerewolf.png" ) );
+    monsterPics.put( "eye",            loadImage( "brownEyeBat.png" ) );
+    monsterPics.put( "black eye",      loadImage( "greyEyeBat.png" ) );
+    monsterPics.put( "frog",           loadImage( "DarkFrog.png" ) );
+    monsterPics.put( "toad",           loadImage( "MudFrog.png" ) );
+    monsterPics.put( "green spider",   loadImage( "GreenSpider.png" ) );
+    monsterPics.put( "blue spider",    loadImage( "BlueSpider.png" ) );
+    monsterPics.put( "red spider",     loadImage( "RedSpider.png" ) );
+    monsterPics.put( "rock golem",     loadImage( "RockGolem.png" ) );
+    monsterPics.put( "ice golem",      loadImage( "IceGolem.png" ) );
+    monsterPics.put( "lava golem",     loadImage( "LavaGolem.png" ) );
+    monsterPics.put( "iron armor",     loadImage( "IronKnight.png" ) );
+    monsterPics.put( "bronze armor",   loadImage( "GoldKnight.png" ) );
+    monsterPics.put( "reaper",         loadImage( "Necro.png" ) );
+    monsterPics.put( "brain",          loadImage( "RedBrain.png" ) );
+    monsterPics.put( "purple brain",   loadImage( "PurpleBrain.png" ) );
+    monsterPics.put( "purple plant",   loadImage( "PurpleFlyTrap.png" ) );
+    monsterPics.put( "yellow plant",   loadImage( "YellowFlyTrap.png" ) );
+    monsterPics.put( "queen",          loadImage( "queenBee2.png" ) );
+    monsterPics.put( "bee",            loadImage( "Wasp.png" ) );
+    monsterPics.put( "gargoyle",       loadImage( "StoneGargoyle.png" ) );
+    monsterPics.put( "black gargoyle", loadImage( "BlackGargoyle.png" ) );
     
     introPic = loadImage( "fatRat.png" );
     menuPic = loadImage( "whiteRat.png" );          menuPic.resize(100,0);

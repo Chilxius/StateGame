@@ -1,6 +1,7 @@
 class IntroScreenState implements GameState
 {
   Button startButton;
+  int monsterLevel = 1, monsterIndex = 0;
   
   IntroScreenState( GameData data )
   {
@@ -31,12 +32,14 @@ class IntroScreenState implements GameState
     push();
     data.applyScale();
     
-    //image( data.introPic, data.ritchieWidth/2, data.ritchieHeight/3-50, 300, 300 );
-    image( data.introPic, data.ritchieWidth/2, data.ritchieHeight/3-50 );
+    background(100,50,150);
     
-    //image( data.creditPics.get("ritchie"), width/2, height/3-50, 300, 300 );
+    fill(255);
+    textSize(75);
+    textAlign(CENTER);
+    text("BEST GAME EVAR",data.ritchieWidth/2,data.ritchieHeight/2);
     
-    //data.character().display(data, width/2, height/2-200);
+    data.monsterList.get( monsterLevel ).get( monsterIndex ).showForTesting();
     
     startButton.drawButton();
     
@@ -56,18 +59,34 @@ class IntroScreenState implements GameState
   void keyReact( StateManager manager, boolean pressed )
   {
     //TESTING
-    if( key == 'f' && pressed )
-      manager.data.character().setFaceStyle( int(random(5)) );
-    if( key == 'c' && pressed )
-      manager.data.character().setClothColor( color( int(random(255)), int(random(255)), int(random(255)) ) );
-    if( key == 's' && pressed )
-      manager.data.character().setSkinColor( color( int(random(255)), int(random(255)), int(random(255)) ) );
-    if( key == 'h' && pressed )
-      manager.data.character().setHairStyle( int(random(5)) );
-    if( key == 'd' && pressed )
-      manager.data.character().setHairColor( color( int(random(255)), int(random(255)), int(random(255)) ) );
-    if( key == 'g' && pressed )
-      manager.data.character().setClothStyle( int(random(5)) );
+    //if( key == 'f' && pressed )
+    //  manager.data.character().setFaceStyle( int(random(5)) );
+    //if( key == 'c' && pressed )
+    //  manager.data.character().setClothColor( color( int(random(255)), int(random(255)), int(random(255)) ) );
+    //if( key == 's' && pressed )
+    //  manager.data.character().setSkinColor( color( int(random(255)), int(random(255)), int(random(255)) ) );
+    //if( key == 'h' && pressed )
+    //  manager.data.character().setHairStyle( int(random(5)) );
+    //if( key == 'd' && pressed )
+    //  manager.data.character().setHairColor( color( int(random(255)), int(random(255)), int(random(255)) ) );
+    //if( key == 'g' && pressed )
+    //  manager.data.character().setClothStyle( int(random(5)) );
+    if( pressed )
+    {
+      if( key == 'l' )
+      {
+        monsterLevel++;
+        monsterIndex = 0;
+        if(monsterLevel > 10)
+          monsterLevel = 1;
+      }
+      if( key == 'm' )
+      {
+        monsterIndex++;
+        if( monsterIndex >= manager.data.monsterList.get(monsterLevel).size() )
+          monsterIndex = 0;
+      }
+    }
   }
   
   void mouseReact( StateManager manager, boolean pressed )

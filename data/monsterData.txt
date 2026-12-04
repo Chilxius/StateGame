@@ -1,5 +1,6 @@
-0
+1
 Rat
+rat
 5
 2
 bites
@@ -7,10 +8,362 @@ scratches
 claws
 scurries
 1
+Red Slime
+red slime
+7
+1
+lashes its pseudopod
+splashes acidic ooze
+slams into its target
+quivers
+1
 Skeleton
-10
-4
-slams
-swipes
-rushes
+skeleton
+8
+2
+slams its fists
+swipes with bony fingers
+lunges
 clatters
+1
+Green Spider
+green spider
+9
+2
+bites with its fangs
+slashes with its forelegs
+spits venom
+scuttles in circles
+1
+Frog
+frog
+10
+2
+lashes its tongue
+leaps at its target
+bites
+croaks
+2
+Bee
+bee
+12
+4
+stings
+dives at its target
+jabs with its stinger
+buzzes
+2
+Orange Slime
+orange slime
+15
+3
+lashes its pseudopod
+spits corrosive slime
+engulfs its target
+bubbles
+2
+Toad
+toad
+17
+4
+whips its tongue
+lunges with its jaws
+spews toxic mucus
+puffs up
+2
+Eye
+eye
+20
+5
+fires a beam of light
+releases a psychic pulse
+lashes with its optic tendrils
+blinks
+3
+Yellow Plant
+yellow plant
+23
+5
+whips its vines
+snaps its thorny jaws
+sprays irritating pollen
+rustles its leaves
+3
+Red Spider
+red spider
+24
+7
+sinks its venomous fangs
+rakes with its forelegs
+pounces
+weaves a strand of silk
+3
+Black Rat
+black rat
+27
+6
+gnaws at its target
+rakes with its claws
+leaps and bites
+sniffs the air
+3
+Big Rat
+big rat
+30
+7
+crunches with its teeth
+slashes with its claws
+charges headfirst
+squeaks loudly
+4
+Bandit
+bandit
+32
+8
+slashes with its blade
+thrusts its dagger
+strikes with the hilt of its weapon
+taunts its opponent
+4
+Bronze Armor
+bronze armor
+36
+8
+swings its bronze sword
+bashes with its shield
+delivers a heavy overhead strike
+creaks at the joints
+4
+Ghost Rat
+ghost rat
+34
+10
+bites with spectral fangs
+rakes with ethereal claws
+surges through its target
+fades momentarily
+4
+Gargoyle
+gargoyle
+40
+10
+rakes with stone talons
+lashes its tail
+dives with its wings spread
+perches motionlessly
+5
+Blue Spider
+blue spider
+42
+10
+injects potent venom
+slashes with its jagged legs
+spits caustic venom
+twitches its legs
+5
+Werewolf
+werewolf
+45
+11
+rends with its claws
+snaps its powerful jaws
+pounces with both claws extended
+howls
+5
+Brain
+brain
+44
+12
+unleashes a psychic wave
+lashes with its tendrils
+assaults its target with a painful thought
+pulsates
+5
+Rock Golem
+rock golem
+50
+12
+pounds with its stone fists
+hurls a jagged rock
+slams its arms into the ground
+grinds its stone joints
+6
+Black Eye
+black eye
+51
+14
+fires a beam of shadow
+releases a burst of dark energy
+crushes its target with psychic force
+stares silently
+6
+Gray Werewolf
+gray werewolf
+55
+14
+rips with its claws
+bites with crushing force
+lunges in a frenzy
+bares its fangs
+6
+Yellow Slime
+yellow slime
+58
+13
+lashes with a thick pseudopod
+erupts in a spray of acid
+surges over its target
+oozes across the ground
+6
+Purple Plant
+purple plant
+60
+15
+strikes with thorn-covered vines
+spews toxic spores
+snaps with its enormous jaws
+opens its petals
+7
+Iron Armor
+iron armor
+70
+14
+cleaves with its iron blade
+smashes with its gauntlet
+charges with its shield raised
+rattles ominously
+7
+Big Black Rat
+big black rat
+65
+16
+tears with its jagged teeth
+rakes with its oversized claws
+barrels into its target
+scrapes its teeth together
+7
+Bandit Mage
+bandit mage
+62
+17
+casts a bolt of lightning
+conjures a burst of flame
+hurls a shard of ice
+mutters an incantation
+7
+Gold Skeleton
+gold skeleton
+68
+17
+cleaves with its mighty arm
+strikes with a reinforced fist
+lunges with startling speed
+adjusts its skull
+8
+Ice Golem
+ice golem
+80
+18
+pummels with frozen fists
+launches jagged icicles
+unleashes a blast of frost
+crackles with frost
+8
+White Werewolf
+white werewolf
+74
+19
+slashes with razor-sharp claws
+lunges with its fangs bared
+rends with a flurry of strikes
+lets out a piercing howl
+8
+Black Gargoyle
+black gargoyle
+78
+19
+swoops with outstretched talons
+crushes with its stone claws
+whips its spiked tail
+folds its wings
+8
+Blue Slime
+blue slime
+79
+20
+lashes with a massive pseudopod
+spews concentrated acid
+crashes down in a wave of slime
+ripples across its surface
+9
+Bandit Boss
+bandit boss
+82
+21
+delivers a brutal sword strike
+slashes in a sweeping arc
+lunges with a powerful thrust
+issues a menacing threat
+9
+Purple Slime
+purple slime
+89
+20
+whips several pseudopods at once
+erupts in a torrent of acid
+envelops its target in corrosive slime
+swells ominously
+9
+Black Werewolf
+black werewolf
+86
+22
+rends with enormous claws
+bites with terrifying force
+unleashes a savage flurry of strikes
+growls deeply
+9
+Black Skeleton
+black skeleton
+90
+22
+cleaves with its shadowy blade
+strikes with a bone-crushing blow
+lunges in a swirl of dark energy
+rattles its blackened bones
+10
+Lava Golem
+lava golem
+96
+23
+smashes with molten fists
+hurls a glob of lava
+erupts in a burst of searing flame
+oozes molten rock
+10
+Purple Brain
+purple brain
+92
+25
+unleashes a devastating psychic blast
+lashes with energized tendrils
+distorts the air with mental force
+pulsates with violet light
+10
+Queen
+queen
+98
+24
+summons a swarm
+thrusts with her poisonous stinger
+bites with her crushing mandibles
+regards you disdainfully
+10
+Reaper
+reaper
+100
+25
+sweeps its scythe in a deadly arc
+slashes with a spectral blade
+unleashes a torrent of shadow
+hovers in eerie silence

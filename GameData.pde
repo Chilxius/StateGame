@@ -219,7 +219,7 @@ class GameData
   
   public int dangerLevel()
   {
-    return int(theCharacter.position.x + theCharacter.position.y);
+    return 1 + int(theCharacter.position.x + theCharacter.position.y);
   }
   
   //************************************//

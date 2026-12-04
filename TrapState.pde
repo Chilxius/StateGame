@@ -12,7 +12,6 @@ class TrapState implements GameState
   
   //For knowing what item is used and what trap is active
   String item;
-  String trap;
   
   //Clarity Variables
   String action = "avoid";

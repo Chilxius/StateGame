@@ -110,7 +110,7 @@ class GameData
     trapPics.put( "darts", loadImage( "trapPoison.png" ) );
     trapPics.put( "snake", loadImage( "trapSnake.png" ) );
     trapPics.put( "spikeDone", loadImage( "trapPitDone.png" ) );
-    trapPics.put( "rockDone", loadImage( "trapRockDone.png" ) );
+    trapPics.put( "rockDone",  loadImage( "trapRockDone.png" ) );
     trapPics.put( "dartsDone", loadImage( "trapPoisonDone.png" ) );
     trapPics.put( "snakeDone", loadImage( "trapSnakeDone.png" ) );
     

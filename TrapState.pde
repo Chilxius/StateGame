@@ -1,38 +1,28 @@
 class TrapState implements GameState
 {
-  //Notes:
-  //Options are Attempt to jump over/Avoid, Attempt to run away, Attempt to use item
-  //Outcomes are Successed or Failed to traverse the trap (Failed meaning you got damaged)
+  //Variables
   ArrayList<Button> buttons = new ArrayList<Button>();
-  
-  boolean pickedOption = false; //Check for picked a option and clear the trap if so
-  boolean damaged = false; //Check damage for outcome screen
-  boolean noItem = false; //Check to make the third button unuseable
-  boolean run = false; //Check for picked second option and trap won't be cleared if so
-  
-  //For knowing what item is used and what trap is active
-  String item;
-  
-  //Clarity Variables
-  String action = "avoid";
+  boolean pickedOption, damaged, noItem, run;
+  String action = "avoid", item;
   int lHeight, lWidth;
   PImage trapPic;
   
+  //Constructor
   TrapState(GameData data, char code)
   {
-    lWidth = data.lilWidth; lHeight = data.lilHeight; //Grabbing the height and width is easier
-    pickTrap(data, code); //Picks the trap based off the code of the tile
+    lWidth = data.lilWidth; lHeight = data.lilHeight;
+    pickTrap(data, code);
     
-    //All the buttons for both screens. Trap screen and after action screen.
     buttons.add(new Button("Attempt to " + action, 289, lHeight - 154, (lWidth - 100)/3, 190));
     buttons.add(new Button("Attempt to run away", 768, lHeight - 154, (lWidth - 100)/3, 190));
     buttons.add(new Button("Attempt to use " + item, 1248, lHeight - 154, (lWidth - 100)/3, 190));
     buttons.add(new Button("Continue", data.lilWidth / 2, lHeight - 100, 300, 100));
     
-    //Needed to disable the item use button if there are no items to use
+    //Marks player does not have the required item for the trap
     if(!(data.theCharacter.hasItem(item))) {noItem = true; buttons.get(2).tintButton();}
   }
   
+  //Methods
   void update(GameData data) {}
   
   void display( GameData data ) 
@@ -65,10 +55,8 @@ class TrapState implements GameState
       }
       else
       {
-        if(!run)
-          { text("You successfully passed the trap!", lWidth/2, lHeight/2); }
-        else
-          { text("You successfully ran away from the trap!", lWidth/2, lHeight/2); }
+        if(!run) { text("You successfully passed the trap!", lWidth/2, lHeight/2);        }
+        else     { text("You successfully ran away from the trap!", lWidth/2, lHeight/2); }
       }
     }
     
@@ -81,14 +69,9 @@ class TrapState implements GameState
   {
     for(int i = 0; i < buttons.size(); i++)
     {
-      //Ensures the use item button can't be used when you have zero items
-      if(i == 2 && noItem) { continue; }
-      
-      //Ensures the continue button doesn't get click too early
-      if(i == 3 && !pickedOption) { return; }
-        
-      //Ensures the other buttons doesn't get click later
-      if(pickedOption) { i = 3; }
+      if(i == 2 && noItem)        { continue; } //Disables item button if you have no items
+      if(i == 3 && !pickedOption) { return;   } //Continue button can't get click too early
+      if(pickedOption)            { i = 3;    } //Other buttons can't get click later
       
       Button b = buttons.get(i);
       if(b.isButtonUsed(pressed, manager.data.mX(), manager.data.mY()))
@@ -111,8 +94,7 @@ class TrapState implements GameState
           manager.data.theCharacter.useItem(item);
           pickedOption = true;
         }
-        else if(i == 3)
-          changeState(manager, manager.previousState);
+        else if(i == 3) changeState(manager, manager.previousState);
       }
     }
     
@@ -126,7 +108,7 @@ class TrapState implements GameState
   
   void changeState( StateManager manager, GameState newState ) { manager.setState(newState); }
   
-  void pickTrap(GameData data, char code)
+  private void pickTrap(GameData data, char code)
   {
     if(code == '^') 
       {trapPic = data.trapPics.get("spike"); action = "jump over"; item = "rope";}

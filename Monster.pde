@@ -41,7 +41,12 @@ class Monster
     imageMode(CENTER);
     textAlign(LEFT);
     image( picture, width/2, height/3, 200, 200 );
+    textSize(75);
     text( toString(), 50, 50 );
+    textSize(50);
+    for( int i = 0; i < 3; i++ )
+      text( attacks[i], width*2/3, height/5*(i+1), 500, 500 );
+    text( waste, width*2/3, height*4/5, 500, 500 );
     pop();
   }
 }

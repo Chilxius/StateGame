@@ -109,6 +109,10 @@ class GameData
     trapPics.put( "rock",  loadImage( "trapRock.png" ) );
     trapPics.put( "darts", loadImage( "trapPoison.png" ) );
     trapPics.put( "snake", loadImage( "trapSnake.png" ) );
+    trapPics.put( "spikeDone", loadImage( "trapPitDone.png" ) );
+    trapPics.put( "rockDone",  loadImage( "trapRockDone.png" ) );
+    trapPics.put( "dartsDone", loadImage( "trapPoisonDone.png" ) );
+    trapPics.put( "snakeDone", loadImage( "trapSnakeDone.png" ) );
     
     introPic = loadImage( "fatRat.png" );
     menuPic = loadImage( "whiteRat.png" );          menuPic.resize(100,0);
@@ -211,6 +215,11 @@ class GameData
   public float mY()
   {
     return mouseY / scaleY;
+  }
+  
+  public int dangerLevel()
+  {
+    return 1 + (int(theCharacter.position.x + theCharacter.position.y))/20;
   }
   
   //************************************//

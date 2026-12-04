@@ -86,4 +86,11 @@ class Character
   {
     return item.get(i) > 0;
   }
+  public void setPosition(PVector pos)
+  {
+    position.x = pos.x;
+    position.y = pos.y;
+    
+    position = new PVector(pos.x,pos.y);
+  }
 }

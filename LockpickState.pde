@@ -68,7 +68,11 @@ class LockpickState implements GameState
   void mouseReact(StateManager manager, boolean pressed)
   {
     if (backButton.isButtonUsed(pressed, manager.data.mX(), manager.data.mY() ))
+    {
+      manager.data.theCharacter.setPosition(manager.data.previousPosition);
       changeState(manager, manager.previousState);
+    }
+      
   }
 
   void changeState(StateManager manager, GameState newState)
@@ -115,6 +119,8 @@ class LockpickState implements GameState
           {
             data.sfx.get("lock").play();
             exitLockpick = millis() + 1000;
+            manager.data.map.tiles[(int)manager.data.charPos().x][(int)manager.data.charPos().y].clearTile();
+            manager.data.theCharacter.setPosition(manager.data.previousPosition);
           }
         }
         else

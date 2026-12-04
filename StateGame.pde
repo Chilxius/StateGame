@@ -18,6 +18,7 @@ void draw()
   manager.update();
   fill(255);
   text( ""+manager.data.theCharacter.position, 50, 50 );
+  text( ""+manager.data.dangerLevel(), 50, 150 );
 }
 
 void keyPressed()   {  manager.keyReact(true);   }

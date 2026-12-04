@@ -7,11 +7,12 @@ class GameData
   
   PImage introPic, menuPic;
   PImage stagePic, bigDoor, keyhole, lockPick, rope;
-  //PImage chest;
+  PImage errorPic;
   
   HashMap<String,PImage> creditPics = new HashMap<String,PImage>();
   HashMap<String,PImage> trapPics = new HashMap<String,PImage>();
   //HashMap<String,PImage> itemPics = new HashMap<String,PImage>();
+  HashMap<String,PImage> monsterPics = new HashMap<String,PImage>();
   
   //HashMap helps to organize the images, and allows them to be
   // passed to Map() while the GameData and StateManager do not
@@ -64,6 +65,8 @@ class GameData
     browns = loadImage( "browns.png" );
     skin = loadImage( "skin.png" );
     
+    errorPic = loadImage("error.png"); errorPic.resize(200,0);
+    
     //Map images
     mapImages.put( "stone wall", loadImage( "wall.png" ) );
     mapImages.put( "door", loadImage( "doorLocked.png" ) );
@@ -95,7 +98,7 @@ class GameData
     mapImages.put( "rat", loadImage( "rat.png" ) );            mapImages.get("rat").resize(defaultCharSize,0);
     mapImages.put( "mattock", loadImage( "mattock.png" ) );    mapImages.get("mattock").resize(defaultCharSize,0);
     mapImages.put( "antidote", loadImage( "antidote.png" ) );  mapImages.get("antidote").resize(defaultCharSize,0);
-    mapImages.put( "sword", loadImage( "MetalSword.png" ) );        mapImages.get("sword").resize(defaultCharSize,0);
+    mapImages.put( "sword", loadImage( "MetalSword.png" ) );   mapImages.get("sword").resize(defaultCharSize,0);
     
     //Probably don't need these
     //itemPics.put( "rat", loadImage( "rat.png" ) );
@@ -113,6 +116,9 @@ class GameData
     trapPics.put( "rockDone",  loadImage( "trapRockDone.png.png" ) );
     trapPics.put( "dartsDone", loadImage( "trapPoisonDone.png.png" ) );
     trapPics.put( "snakeDone", loadImage( "trapSnakeDone.png.png" ) );
+    
+    monsterPics.put( "rat", loadImage( "rat.png" ) );
+    monsterPics.put( "skeleton", loadImage( "Skeleton.png" ) );
     
     introPic = loadImage( "fatRat.png" );
     menuPic = loadImage( "whiteRat.png" );          menuPic.resize(100,0);

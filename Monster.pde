@@ -1,5 +1,7 @@
 class Monster
 {
+  PImage picture;
+  
   int difficulty;
   String name;
   int health;
@@ -8,15 +10,19 @@ class Monster
   String [] attacks = new String[3];
   String waste;
   
-  Monster( String [] data )
+  Monster( String [] data, GameData gameData )
   {
     difficulty = Integer.parseInt(data[0]);
-    name = data[1];
-    health = Integer.parseInt(data[2]);
-    power = Integer.parseInt(data[3]);
+    try
+    { picture = gameData.monsterPics.get( data[1] ); }
+    catch( Exception e )
+    { picture = gameData. }
+    name = data[2];
+    health = Integer.parseInt(data[3]);
+    power = Integer.parseInt(data[4]);
     for(int i = 0; i < 3; i++)
-      attacks[i] = data[4+i];
-    waste = data[7];
+      attacks[i] = data[5+i];
+    waste = data[8];
   }
   
   public int attack()

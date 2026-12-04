@@ -130,13 +130,13 @@ class TrapState implements GameState
   void pickTrap(GameData data, char code)
   {
     if(code == '^') 
-      {trapPic = data.trapPics.get("spike"); action = "jump over"; item = "rope"; trap = "spike";}
+      {trapPic = data.trapPics.get("spike"); action = "jump over"; item = "rope";}
     else if(code == '~')      
-      {trapPic = data.trapPics.get("snake"); action = "jump over"; item = "rat"; trap = "snake";}
+      {trapPic = data.trapPics.get("snake"); action = "jump over"; item = "rat";}
     else if(code == '*') 
-      {trapPic = data.trapPics.get("rock"); item = "mattock"; trap = "rock";}
+      {trapPic = data.trapPics.get("rock"); item = "mattock";}
     else                 
-      {trapPic = data.trapPics.get("darts"); item = "antidote"; trap = "darts";}
+      {trapPic = data.trapPics.get("darts"); item = "antidote";}
     
     trapPic.resize(lWidth-100, lHeight-300);
   }

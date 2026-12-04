@@ -16,7 +16,7 @@ class Monster
     try
     { picture = gameData.monsterPics.get( data[1] ); }
     catch( Exception e )
-    { picture = gameData. }
+    { picture = gameData.errorPic; }
     name = data[2];
     health = Integer.parseInt(data[3]);
     power = Integer.parseInt(data[4]);

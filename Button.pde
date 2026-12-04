@@ -56,22 +56,21 @@ class Button
     olColor = color(#a1957f); flColor = color(#E7DECD); baseFlColor = flColor;
   }
   
-  //Draws the button
+  //Methods
   void drawButton()
   {
     stroke(olColor);
     strokeWeight(5);
-    rectMode(CENTER); //Rect draws from center now instead of left top corner
+    rectMode(CENTER);
     fill(flColor);
     rect(xPos, yPos, bWidth, bHeight, roundness);
     
     textSize(25);
     fill(textColor);
-    textAlign(CENTER, CENTER); //Centers text to middle of button
+    textAlign(CENTER, CENTER);
     text(text, xPos, yPos);
   }
   
-  //New version that works with scaling
   boolean isButtonUnderMouse( float mx, float my )
   {
     return (mx > xPos - bWidth/2 &&

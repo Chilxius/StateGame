@@ -43,18 +43,21 @@ class TrapState implements GameState
       rectMode(CENTER);
       image(trapPic, lWidth/2, lHeight/2 - 100);
     }
+    buttons.get(buttons.size() - 1).drawButton();
+    
+    else if(run)
+    {
+      if(damaged) { text("You slipped up and you took Five damaged", lWidth/2, lHeight/2); }
+      else        { text("You successfully ran away the trap!", lWidth/2, lHeight/2);      }
+    }
     else
     {
-      //image(outcomePic, lWidth/2, lHeight/2 - 100);
+      image(outcomePic, lWidth/2, lHeight/2 - 100);
       buttons.get(buttons.size() - 1).drawButton();
-      textAlign(CENTER, CENTER);
-      textSize(50);
-      fill(255);
+      textAlign(CENTER, CENTER); textSize(50); fill(255);
+      
       if(damaged) { text("You slipped up and you took Five damaged", lWidth/2, lHeight/2); }
-      else
-      {
-        if(!run) { text("You successfully passed the trap!", lWidth/2, lHeight/2); }
-      }
+      else        { text("You successfully passed the trap!", lWidth/2, lHeight/2);        }
     }
     
     pop();
@@ -83,7 +86,6 @@ class TrapState implements GameState
           if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           manager.data.theCharacter.position.set(manager.data.previousPosition);
           pickedOption = true;
-          changeState(manager, manager.previousState);
         }
         else if(i == 2)
         {
@@ -126,6 +128,6 @@ class TrapState implements GameState
     else if(code == '*') {outcomePic = data.trapPics.get("rockDone"); }
     else                 {outcomePic = data.trapPics.get("dartsDone");}
     
-    //outcomePic.resize(lWidth-100, lHeight-300);
+    outcomePic.resize(lWidth-100, lHeight-300);
   }
 }

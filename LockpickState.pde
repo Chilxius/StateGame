@@ -19,7 +19,7 @@ class LockpickState implements GameState
     lockpick = new LockPick();
 
     backButton = new Button("Back", data.cartWidth/10, data.cartHeight/10, 150, 100);
-    lockpickButton = new Button("Lockpick " + manager.data.theCharacter.item.get("lockpick"), data.cartWidth-100, data.cartHeight/2, 120,100);
+    lockpickButton = new Button("Lockpicks:", data.cartWidth-100, data.cartHeight/2, 120,100);
 
     pop();
   }
@@ -56,10 +56,18 @@ class LockpickState implements GameState
     stroke(#A5A9B4);
     rect(data.cartWidth/2, data.cartHeight/2, 50, 550);
     lockpick.display(data);
-
+    if(bar.percentComplete >= bar.goal)
+    {
+      textAlign(CENTER, CENTER);
+      textSize(40);
+      fill(#FFFFFF);
+      text("UNLOCKED", data.cartWidth/2, data.cartHeight/2);
+    }
     noStroke();
     backButton.drawButton();
     lockpickButton.drawButton();
+    textSize(25);
+    text(manager.data.theCharacter.item.get("lockpick"), data.cartWidth-100, (data.cartHeight/2)+25);
 
     pop();
   }
@@ -78,7 +86,10 @@ class LockpickState implements GameState
     if (lockpickButton.isButtonUsed(pressed, manager.data.mX(), manager.data.mY()))
     {
       if(manager.data.theCharacter.hasItem("lockpick"))
+      {
         manager.data.theCharacter.useItem("lockpick");
+        bar.barSize += 30;
+      }
     }
       
   }
@@ -97,15 +108,15 @@ class LockpickState implements GameState
   {
     float yPos = 450;
     int difficulty = (manager.data.dangerLevel()/2)+1;
-    float barSize = 80-(difficulty*2);
+    float barSize = 70;
     float targetNode = random(175, 725);
     float spd = 0;
-    float acc = 0.05*difficulty;
-    float friction = 0.96;
+    float acc = 0.05*(difficulty/2);
+    float friction = 0.97;
     float percentComplete = 0;
-    int nextTick = millis() + 50 *difficulty;
-    int nextChange = millis() +200;
-    float barrier = barSize/2;
+    int nextTick = millis() + 50;
+    int nextChange = millis() +300;
+    public float barrier() {return barSize/2;}
     int goal = 100;
 
     void display(GameData data)
@@ -115,19 +126,20 @@ class LockpickState implements GameState
       fill(255);
       text( percentComplete, 50, 300 );
       text( "Increase: " + (2), 50, 400 );
-      text( "Decrease: " + ((1*difficulty)), 50, 500 );
+      text( "Decrease: " + ((difficulty)), 50, 500 );
       
       rectMode(CENTER);
       fill(255 - percentComplete*2.56, percentComplete*2.56, 0);
       noStroke();
-      rect(data.cartWidth/2, yPos, 50, 60);
+      rect(data.cartWidth/2, yPos, 50, barSize);
+      
     }
     void update(GameData data)
     {
       if (millis() > nextTick)
       {
         nextTick += 50*difficulty;
-        if( lockpick.yPos <= yPos+barrier && lockpick.yPos >= yPos-barrier)
+        if( lockpick.yPos <= yPos+barrier() && lockpick.yPos >= yPos-barrier())
         {
           percentComplete = min(percentComplete+2, 100);
           if(percentComplete >= goal)
@@ -140,14 +152,14 @@ class LockpickState implements GameState
         }
         else
         {
-          percentComplete = max(percentComplete-(1*difficulty), 0);
+          percentComplete = max(percentComplete-(difficulty/2), 0);
         }
         
       }
       if (millis() > nextChange)
       {
         nextChange = millis() + 2000;
-        targetNode = random(175+(barrier), 725-(barrier));
+        targetNode = random(175+(barrier()), 725-(barrier()));
       }
       if (targetNode > yPos)
         spd += acc;
@@ -156,14 +168,14 @@ class LockpickState implements GameState
 
       spd *= friction;
       yPos += spd;
-      if (yPos < 175+barrier)
+      if (yPos < 175+barrier())
       {
-        yPos = 175+barrier;
+        yPos = 175+barrier();
         spd = spd - 2*spd;
       }
-      if (yPos > 725-barrier)
+      if (yPos > 725-barrier())
       {
-        yPos = 725-barrier;
+        yPos = 725-barrier();
         spd = spd - 2*spd;
       }
     }
@@ -177,8 +189,8 @@ class LockpickState implements GameState
   {
     float yPos = 450;
     float spd = 0;
-    float acc = 0.14;
-    float friction = 0.97;
+    float acc = 0.16;
+    float friction = 0.98;
     boolean goUp = false;
 
     void update()

@@ -1,7 +1,8 @@
 class Character
 {
-  int HP = 100; //health
-  int GP = 0;   //money
+  int HP = 15; //health
+  int power = 4;
+  //int GP = 0;   //money
   //int LP = 0;   //lockpicks
   //int rope = 0; //spools of rope
   //int rat = 0; //number of rats for snake traps
@@ -24,6 +25,7 @@ class Character
     item.put("antidote",0);
     item.put("rat",0);
     item.put("lockpick",0);
+    item.put("healthpotion",0);
   }
   
   private color hairColor = color(int(random(255)),int(random(255)),int(random(255)));

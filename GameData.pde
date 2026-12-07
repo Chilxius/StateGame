@@ -99,7 +99,7 @@ class GameData
     mapImages.put( "mattock", loadImage( "mattock.png" ) );    mapImages.get("mattock").resize(defaultCharSize,0);
     mapImages.put( "antidote", loadImage( "antidote.png" ) );  mapImages.get("antidote").resize(defaultCharSize,0);
     mapImages.put( "sword", loadImage( "MetalSword.png" ) );   mapImages.get("sword").resize(defaultCharSize,0);
-    mapImages.put( "sphynx", loadImage( "fatRat.png" ) );
+    mapImages.put( "sphinx", loadImage( "sphinx.png" ) );
     
     //Probably don't need these
     //itemPics.put( "rat", loadImage( "rat.png" ) );

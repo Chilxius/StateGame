@@ -43,10 +43,10 @@ class TrapState implements GameState
       rectMode(CENTER);
       image(trapPic, lWidth/2, lHeight/2 - 100);
     }
-    buttons.get(buttons.size() - 1).drawButton();
-    
     else if(run)
     {
+      buttons.get(buttons.size() - 1).drawButton();
+      
       if(damaged) { text("You slipped up and you took Five damaged", lWidth/2, lHeight/2); }
       else        { text("You successfully ran away the trap!", lWidth/2, lHeight/2);      }
     }
@@ -85,7 +85,7 @@ class TrapState implements GameState
         {
           if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           manager.data.theCharacter.position.set(manager.data.previousPosition);
-          pickedOption = true;
+          pickedOption = true; run = true;
         }
         else if(i == 2)
         {

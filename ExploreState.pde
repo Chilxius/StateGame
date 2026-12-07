@@ -59,6 +59,10 @@ class ExploreState implements GameState
     //  manager.data.sfx.get("jiggle").play();
     //if( pressed && key == '3' )
     //  manager.data.sfx.get("lock").play();
+    if( key == '?' )
+      manager.setState( new WinState() );
+    if( key == '+' && pressed)
+      manager.data.theCharacter.power+=4;
     
     //Convert arrows to keys
     if( key == CODED )
@@ -83,7 +87,7 @@ class ExploreState implements GameState
   private void drawHUD( GameData data )
   {
     //String [] hudElements = {"sword","lockpick","rope","mattock","antidote","rat"};
-    String [] hudElements = {"lockpick","rope","mattock","antidote","rat"};
+    String [] hudElements = {"healthpotion","lockpick","rope","mattock","antidote","rat"};
     
     push();
     stroke(255);
@@ -93,21 +97,39 @@ class ExploreState implements GameState
     textSize(data.defaultCharSize*0.75);
     textAlign(LEFT,CENTER);
     
-    //Draw all HUD elements
+    //Draw weapon power
+    fill(0);
+    push();
+    translate(data.defaultCharSize*1.5,230);
+    rotate(-QUARTER_PI);
+    square(0,0,data.defaultCharSize*2);
+    int weaponLevel = max(min(1+data.theCharacter.power/10,10),1);
+    image( data.mapImages.get("weapon"+weaponLevel), 0, 0 );
+    pop();
+    
+    //Draw all HUD elements for items
     for( int i = 0; i < hudElements.length; i++ )
     {
+      int sizeMod = i < 2 ? 5 : -5;
       //Draw Backgroud Rectangles
       fill(0);
-      rect(data.defaultCharSize, 200+i*data.defaultCharSize*1.5, data.defaultCharSize*1.2, data.defaultCharSize*1.2, 10);
+      rect(data.defaultCharSize, 280+(i+1)*data.defaultCharSize*1.5, data.defaultCharSize*1.2+sizeMod, data.defaultCharSize*1.2+sizeMod, 10);
       //Draw item type
       if( !data.theCharacter.hasItem(hudElements[i]) )
         tint(200,75);
       else noTint();
-      image( data.mapImages.get(hudElements[i]), data.defaultCharSize, 200+i*data.defaultCharSize*1.5, data.defaultCharSize, data.defaultCharSize);
+      image( data.mapImages.get(hudElements[i]), data.defaultCharSize, 280+(i+1)*data.defaultCharSize*1.5, data.defaultCharSize+sizeMod, data.defaultCharSize+sizeMod);
       
       //Print Quantities
       fill(200);
-      text(": " + data.theCharacter.item.get(hudElements[i]), data.defaultCharSize*1.75, 200+i*data.defaultCharSize*1.5);
+      text(": " + data.theCharacter.item.get(hudElements[i]), data.defaultCharSize*1.75, 280+(i+1)*data.defaultCharSize*1.5);
+    }
+    
+    if( dist( mouseX, mouseY, data.defaultCharSize*1.5, 230 ) < 100 )
+    {
+      textAlign(CENTER,CENTER);
+      textSize(data.defaultCharSize*1.5);
+      text( data.theCharacter.power, data.defaultCharSize*1.5, 230 );
     }
     
     pop();
@@ -159,6 +181,11 @@ class ExploreState implements GameState
     {
       data.theCharacter.getItem("lockpick");
       ghostImages.add( new GhostImage(data, "lockpick", data.ritchieWidth/2, data.ritchieHeight/2) );
+    }
+    else if( t.code == '!' )
+    {
+      data.theCharacter.getItem("healthpotion");
+      ghostImages.add( new GhostImage(data, "sword", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
     else if( t.code == ')' )
     {

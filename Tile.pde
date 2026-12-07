@@ -73,7 +73,7 @@ class Tile
       }
       pathable = true;
     }
-    else if( c == '[' || c == ']' || c == '{' || c == '}' || c == '(' ) //CHESTS
+    else if( c == '[' || c == ']' || c == '{' || c == '}' || c == '(' || c == '!' ) //CHESTS
     {
       tileColor = color(100);
       tileImage = images.get("chest");

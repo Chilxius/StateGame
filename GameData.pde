@@ -93,13 +93,24 @@ class GameData
     mapImages.put( "open gold chest", loadImage( "goldChestOpen.png" ) );
     mapImages.put( "hole", loadImage( "hole.png" ) );
     mapImages.put( "empty", loadImage( "empty.png" ) );
-    mapImages.put( "lockpick", loadImage( "pickBrass.png" ) ); mapImages.get("lockpick").resize(defaultCharSize,0);
-    mapImages.put( "rope", loadImage( "rope.png" ) );          mapImages.get("rope").resize(defaultCharSize,0);
-    mapImages.put( "rat", loadImage( "rat.png" ) );            mapImages.get("rat").resize(defaultCharSize,0);
-    mapImages.put( "mattock", loadImage( "mattock.png" ) );    mapImages.get("mattock").resize(defaultCharSize,0);
-    mapImages.put( "antidote", loadImage( "antidote.png" ) );  mapImages.get("antidote").resize(defaultCharSize,0);
-    mapImages.put( "sword", loadImage( "MetalSword.png" ) );   mapImages.get("sword").resize(defaultCharSize,0);
     mapImages.put( "sphinx", loadImage( "sphinx.png" ) );
+    //HUD images
+    mapImages.put( "lockpick", loadImage( "pickBrass.png" ) );    mapImages.get("lockpick").resize(defaultCharSize,0);
+    mapImages.put( "rope", loadImage( "rope.png" ) );             mapImages.get("rope").resize(defaultCharSize,0);
+    mapImages.put( "rat", loadImage( "rat.png" ) );               mapImages.get("rat").resize(defaultCharSize,0);
+    mapImages.put( "mattock", loadImage( "mattock.png" ) );       mapImages.get("mattock").resize(defaultCharSize,0);
+    mapImages.put( "antidote", loadImage( "potionGreen.png" ) );  mapImages.get("antidote").resize(defaultCharSize,0);
+    mapImages.put( "healthpotion", loadImage( "potionRed.png" ) );mapImages.get("healthpotion").resize(defaultCharSize,0);
+    mapImages.put( "weapon1",  loadImage( "club.png" ) );         mapImages.get("weapon1").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon2",  loadImage( "knife.png" ) );        mapImages.get("weapon2").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon3",  loadImage( "axe.png" ) );          mapImages.get("weapon3").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon4",  loadImage( "swordThin.png" ) );    mapImages.get("weapon4").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon5",  loadImage( "OldClub.png" ) );      mapImages.get("weapon5").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon6",  loadImage( "swordBroad.png" ) );   mapImages.get("weapon6").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon7",  loadImage( "NavyAxe.png" ) );      mapImages.get("weapon7").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon8",  loadImage( "swordBlue.png" ) );    mapImages.get("weapon8").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon9",  loadImage( "BarbSkill.png" ) );    mapImages.get("weapon9").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "weapon10", loadImage( "swordAwesome.png" ) ); mapImages.get("weapon10").resize(int(defaultCharSize*1.5),0);
     
     //Probably don't need these
     //itemPics.put( "rat", loadImage( "rat.png" ) );

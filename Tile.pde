@@ -100,7 +100,7 @@ class Tile
     else if( c == '&' ) //RIDDLE
     {
       tileColor = color(100);
-      tileImage = images.get("sphynx");
+      tileImage = images.get("sphinx");
       clearedImage = images.get("empty");
       pathable = false;
       cleared = false;
@@ -113,11 +113,11 @@ class Tile
     }
   }
   
-  public void placeSphynx( HashMap<String,PImage> images )
+  public void placeSphinx( HashMap<String,PImage> images )
   {
     code = '&';
     tileColor = color(100);
-    tileImage = images.get("sphynx");
+    tileImage = images.get("sphinx");
     clearedImage = images.get("empty");
     pathable = false;
     cleared = false;
@@ -137,6 +137,7 @@ class Tile
       else
         image(tileImage,x,y,64,64);
     }
+    //text( code, x, y );
   }
   
   public void clearTile()

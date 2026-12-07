@@ -25,7 +25,7 @@ class Map
   {
     println( x + " " + y + " " + q + " " + a ); 
     riddles.put( new PVector(x,y), new NPC( q, a ) );
-    tiles[x][y].placeSphynx( images );
+    tiles[x][y].placeSphinx( images );
   }
   
   public void display(GameData data, int x, int y)

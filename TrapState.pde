@@ -29,9 +29,7 @@ class TrapState implements GameState
   {
     background(#1c1f1c);
     
-    data.setResolution( data.lilWidth, data.lilHeight );
-    push();
-    data.applyScale();
+    data.setResolution( data.lilWidth, data.lilHeight ); push(); data.applyScale();
     
     //Picks which screen based off if there was a picked option or not
     if(!pickedOption)

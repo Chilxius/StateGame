@@ -26,6 +26,7 @@ class StateManager
     //state = new ExploreState( data );
     //state = new MenuState();
     //state = new TrapState( data );
+    //state = new TalkingState( data );
   }
   
   public void loadSounds( PApplet applet )

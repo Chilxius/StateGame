@@ -182,6 +182,13 @@ class ExploreState implements GameState
       d.previousPosition =     new PVector( x, y );
       d.character().position = new PVector( mx, my );
       changeState( manager, new LockpickState(d) );
+    }    
+    
+    if( code == '&'  && !d.map.tiles[mx][my].cleared )
+    {   
+      d.previousPosition =     new PVector( x, y );
+      d.character().position = new PVector( mx, my );
+      changeState( manager, new TalkingState(d) );
     }
       
     //if( code == '[' && x == mx && y == my )

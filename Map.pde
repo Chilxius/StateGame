@@ -2,6 +2,7 @@ class Map
 {
   MapData mapData;
   Tile tiles[][] = new Tile[100][100];
+  HashMap<PVector,NPC> riddles = new HashMap<PVector,NPC>();
   
   Map( HashMap<String,PImage> images )
   {
@@ -12,6 +13,19 @@ class Map
     for( int i = 0; i < 100; i++ )
       for( int j = 0; j < 100; j++ )
         tiles[j][i] = new Tile( tileData.charAt(i*100+j), images );
+        
+    for( String s: mapData.npcs )
+    {
+      String [] parts = s.split("\\|");
+      addNPC( images, int(parts[0]), int(parts[1]), parts[2], parts[3] );
+    }
+  }
+  
+  public void addNPC( HashMap<String,PImage> images, int x, int y, String q, String a)
+  {
+    println( x + " " + y + " " + q + " " + a ); 
+    riddles.put( new PVector(x,y), new NPC( q, a ) );
+    tiles[x][y].placeSphynx( images );
   }
   
   public void display(GameData data, int x, int y)

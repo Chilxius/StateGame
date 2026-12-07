@@ -11,14 +11,14 @@ class Tile
   Tile( char c, HashMap<String,PImage> images )
   {
     code = c;
-    if( c == '#' )
+    if( c == '#' ) //WALL
     {
       tileColor = color(0,0,0,0);
       tileImage = clearedImage = images.get("stone wall");
       cleared = true;
       pathable = false;
     }
-    else if( c == '@' )
+    else if( c == '@' ) //DOOR
     {
       tileColor = color(100);
       cleared = false;
@@ -26,14 +26,14 @@ class Tile
       clearedImage = images.get("door frame");
       pathable = false;
     }
-    else if( c >= 65 && c <= 90 )
+    else if( c >= 65 && c <= 90 ) //PORTCULLIS
     {
       tileColor = color(100);
       tileImage = images.get("portcullis");
       clearedImage = images.get("door frame");
       pathable = false;
     }
-    else if( c >= 97 && c <= 122 )
+    else if( c >= 97 && c <= 122 ) //***BUTTONS***
     {
       tileColor = color(100);
       if( c == 97 )
@@ -73,7 +73,7 @@ class Tile
       }
       pathable = true;
     }
-    else if( c == '[' || c == ']' || c == '{' || c == '}' || c == '(' )
+    else if( c == '[' || c == ']' || c == '{' || c == '}' || c == '(' ) //CHESTS
     {
       tileColor = color(100);
       tileImage = images.get("chest");
@@ -81,7 +81,7 @@ class Tile
       pathable = true;
       cleared = false;
     }
-    else if( c == ')' )
+    else if( c == ')' ) //GOLD CHEST
     {
       tileColor = color(100);
       tileImage = images.get("gold chest");
@@ -89,7 +89,7 @@ class Tile
       pathable = true;
       cleared = false;
     }
-    else if( c == '~' || c == '^' || c == '=' || c == '*' )
+    else if( c == '~' || c == '^' || c == '=' || c == '*' ) //TRAPS
     {
       tileColor = color(100);
       tileImage = images.get("hole");
@@ -97,12 +97,30 @@ class Tile
       pathable = true;
       cleared = false;
     }
-    else
+    else if( c == '&' ) //RIDDLE
+    {
+      tileColor = color(100);
+      tileImage = images.get("sphynx");
+      clearedImage = images.get("empty");
+      pathable = false;
+      cleared = false;
+    }
+    else //BASE FLOOR
     {
       tileColor = color(100);
       pathable = true;
       cleared = true;
     }
+  }
+  
+  public void placeSphynx( HashMap<String,PImage> images )
+  {
+    code = '&';
+    tileColor = color(100);
+    tileImage = images.get("sphynx");
+    clearedImage = images.get("empty");
+    pathable = false;
+    cleared = false;
   }
   
   //Draws tile on specific location

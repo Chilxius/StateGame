@@ -2,10 +2,10 @@ class Character
 {
   int HP = 100; //health
   int GP = 0;   //money
-  int LP = 0;   //lockpicks
-  int rope = 0; //spools of rope
-  int rat = 0; //number of rats for snake traps
-  boolean flute = false; //whether player has found the flute, the permanent item to pass snake traps
+  //int LP = 0;   //lockpicks
+  //int rope = 0; //spools of rope
+  //int rat = 0; //number of rats for snake traps
+  //boolean flute = false; //whether player has found the flute, the permanent item to pass snake traps
   String [] name = new String [5];
   PVector position = new PVector(2,2);
   HashMap<String, Integer> item = new HashMap<String, Integer>();

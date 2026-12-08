@@ -38,6 +38,7 @@ class GameData
   //Data for sounds
   HashMap<String,SoundFile> sfx = new HashMap<String,SoundFile>();
   
+  
   GameData( PApplet applet )
   {
     loadImages();
@@ -46,7 +47,7 @@ class GameData
     theCharacter = new Character();     //Creates character, which is shared across all states
     monsterList = dao.getMonsterData( monsterPics ); //Uses the DAO to load monster data from file
 
-    map = new Map(mapImages);
+    map = new Map(mapImages,monsterList);
   }
   
   public Character character()
@@ -68,10 +69,18 @@ class GameData
     errorPic = loadImage("error.png"); errorPic.resize(200,0);
     
     //Map images
-    mapImages.put( "stone wall", loadImage( "wall.png" ) );
-    mapImages.put( "door", loadImage( "doorLocked.png" ) );
-    mapImages.put( "sealed door", loadImage( "doorSealed.png" ) );
-    mapImages.put( "door frame", loadImage( "doorOpen.png" ) );
+    mapImages.put( "stone wall",   loadImage( "wall.png" ) );
+    mapImages.put( "tile",         loadImage( "tile2.png" ) );
+    mapImages.put( "door",         loadImage( "doorLocked.png" ) );
+    mapImages.put( "water",        loadImage( "water1.png" ) );
+    mapImages.put( "sealed door",  loadImage( "doorSealed.png" ) );
+    mapImages.put( "red door",     loadImage( "redDoor.png" ) );
+    mapImages.put( "yellow door",  loadImage( "yellowDoor.png" ) );
+    mapImages.put( "green door",   loadImage( "greenDoor.png" ) );
+    mapImages.put( "blue door",    loadImage( "blueDoor.png" ) );
+    mapImages.put( "purple door",  loadImage( "purpleDoor.png" ) );
+    mapImages.put( "door frame",   loadImage( "doorOpen.png" ) );
+    mapImages.put( "gold frame",   loadImage( "goldFrame.png" ) );
     mapImages.put( "stone button", loadImage( "buttonStone.png" ) );
     mapImages.put( "pushed stone button", loadImage( "buttonStonePressed.png" ) );
     mapImages.put( "wood button", loadImage( "buttonWood.png" ) );
@@ -87,13 +96,21 @@ class GameData
     mapImages.put( "purple button", loadImage( "buttonPurple.png" ) );
     mapImages.put( "pushed purple button", loadImage( "buttonPurplePressed.png" ) );
     mapImages.put( "portcullis", loadImage( "portcullis.png" ) );
+    mapImages.put( "wood portcullis", loadImage( "portcullisWood.png" ) );
     mapImages.put( "chest", loadImage( "chestSilver.png" ) );
     mapImages.put( "gold chest", loadImage( "goldChestClosed.png" ) );
     mapImages.put( "open chest", loadImage( "chestOpen.png" ) );
     mapImages.put( "open gold chest", loadImage( "goldChestOpen.png" ) );
+    mapImages.put( "red chest", loadImage( "redChest.png" ) );
+    mapImages.put( "open red chest", loadImage( "redChestOpen.png" ) );
+    mapImages.put( "bookshelf", loadImage( "bookshelf2.png" ) );
+    mapImages.put( "flower", loadImage( "flower.png" ) );
+    mapImages.put( "tree", loadImage( "tree.png" ) );
+    mapImages.put( "grass", loadImage( "grass.png" ) );
     mapImages.put( "hole", loadImage( "hole.png" ) );
     mapImages.put( "empty", loadImage( "empty.png" ) );
     mapImages.put( "sphinx", loadImage( "sphinx.png" ) );
+    mapImages.put( "spirit", loadImage( "spirit.png" ) );
     //HUD images
     mapImages.put( "lockpick", loadImage( "pickBrass.png" ) );    mapImages.get("lockpick").resize(defaultCharSize,0);
     mapImages.put( "rope", loadImage( "rope.png" ) );             mapImages.get("rope").resize(defaultCharSize,0);
@@ -195,6 +212,8 @@ class GameData
     sfx.put( "lock", new SoundFile(applet, "lock.mp3") );
     sfx.put( "chest", new SoundFile(applet, "chest.mp3") );
     sfx.put( "button", new SoundFile(applet, "button.mp3") );
+    sfx.put( "glass", new SoundFile(applet, "glass.mp3") );
+    sfx.put( "gate", new SoundFile(applet, "gate.wav") );
   }
   
   public PVector charPos()

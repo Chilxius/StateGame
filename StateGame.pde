@@ -22,3 +22,6 @@ void keyPressed()   {  manager.keyReact(true);   }
 void keyReleased()  {  manager.keyReact(false);  }
 void mousePressed() { manager.mouseReact(true);  }
 void mouseReleased(){ manager.mouseReact(false); }
+
+
+boolean seeTraps = false;

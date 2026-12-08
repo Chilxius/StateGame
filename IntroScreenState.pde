@@ -15,11 +15,11 @@ class IntroScreenState implements GameState
     
     drawGradient( data );
     
-    //image( data.introPic, width/2, height/3, 300, 300 );
+    image( data.introPic, width/2, height/3, 300, 300 );
     fill(255);
     textSize(75);
     textAlign(CENTER);
-    text("BEST GAME EVAR",data.ritchieWidth/2,data.ritchieHeight/2);
+    text("TRIALS OF THE DUNGEON\nOF CORPULENT RODENT",data.ritchieWidth/2,data.ritchieHeight/2);
     
     pop();
   }
@@ -33,12 +33,7 @@ class IntroScreenState implements GameState
     data.applyScale();
     
     background(100,50,150);
-    
-    fill(255);
-    textSize(75);
-    textAlign(CENTER);
-    text("BEST GAME EVAR",data.ritchieWidth/2,data.ritchieHeight/2);
-    
+
     data.monsterList.get( monsterLevel ).get( monsterIndex ).showForTesting();
     
     startButton.drawButton();

@@ -35,6 +35,7 @@ class ExploreState implements GameState
     data.applyScale();
     
     background(0);
+    noTint();
     
     data.map.display( data, int(data.charPos().x), int(data.charPos().y) );
     data.character().display( data, data.ritchieWidth/2, data.ritchieHeight/2 );
@@ -61,8 +62,12 @@ class ExploreState implements GameState
     //  manager.data.sfx.get("lock").play();
     if( key == '?' )
       manager.setState( new WinState() );
-    if( key == '+' && pressed)
+    if( key == '/' )
+      manager.setState( new LoseState() );
+    if( key == '+' && pressed )
       manager.data.theCharacter.power+=4;
+    if( key == ' ' && pressed )
+      println( manager.data.theCharacter.position );
     
     //Convert arrows to keys
     if( key == CODED )
@@ -82,6 +87,8 @@ class ExploreState implements GameState
     
     if( pressed && key == '!' )
       noClip = !noClip;
+    if( pressed && key == '@' )
+      seeTraps = !seeTraps;
   }
   
   private void drawHUD( GameData data )
@@ -99,6 +106,7 @@ class ExploreState implements GameState
     
     //Draw weapon power
     fill(0);
+    noTint();
     push();
     translate(data.defaultCharSize*1.5,230);
     rotate(-QUARTER_PI);
@@ -127,6 +135,7 @@ class ExploreState implements GameState
     
     if( dist( mouseX, mouseY, data.defaultCharSize*1.5, 230 ) < 100 )
     {
+      noTint();
       textAlign(CENTER,CENTER);
       textSize(data.defaultCharSize*1.5);
       text( data.theCharacter.power, data.defaultCharSize*1.5, 230 );
@@ -185,12 +194,12 @@ class ExploreState implements GameState
     else if( t.code == '!' )
     {
       data.theCharacter.getItem("healthpotion");
-      ghostImages.add( new GhostImage(data, "sword", data.ritchieWidth/2, data.ritchieHeight/2) );
+      ghostImages.add( new GhostImage(data, "healthpotion", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
     else if( t.code == ')' )
     {
-      data.theCharacter.getItem("sword");
-      ghostImages.add( new GhostImage(data, "sword", data.ritchieWidth/2, data.ritchieHeight/2) );
+      data.theCharacter.power += 4;
+      ghostImages.add( new GhostImage(data, "weapon4", data.ritchieWidth/2, data.ritchieHeight/2) );
     }
     else
       return;
@@ -250,6 +259,12 @@ class ExploreState implements GameState
         manager.data.character().position = destPos;
         manager.data.trapType = manager.data.map.tiles[int(destPos.x)][int(destPos.y)].code;
         changeState( manager, new TrapState(manager.data, manager.data.trapType) );
+      }
+      else if( manager.data.map.tiles[int(destPos.x)][int(destPos.y)].isMonster() )
+      {
+        manager.data.previousPosition = new PVector( manager.data.character().position.x, manager.data.character().position.y );
+        manager.data.character().position = destPos;
+        //changeState( manager, new BattleState(manager.data, (x+y)/2 ) );
       }
       else
       {

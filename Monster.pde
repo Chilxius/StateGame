@@ -10,6 +10,19 @@ class Monster
   String [] attacks = new String[3];
   String waste;
   
+  Monster( Monster m )
+  {
+    difficulty = m.difficulty;
+    name = m.name;
+    picture = m.picture;
+    health = m.health;
+    power = m.power;
+    attacks[0] = m.attacks[0];
+    attacks[1] = m.attacks[1];
+    attacks[2] = m.attacks[2];
+    waste = m.waste;
+  }
+  
   Monster( String [] data, HashMap<String,PImage> monsterPics )
   {
     difficulty = Integer.parseInt(data[0]);

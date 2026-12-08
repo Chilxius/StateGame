@@ -25,3 +25,4 @@ void mouseReleased(){ manager.mouseReact(false); }
 
 
 boolean seeTraps = false;
+boolean removeTiles = false;

@@ -89,6 +89,8 @@ class ExploreState implements GameState
       noClip = !noClip;
     if( pressed && key == '@' )
       seeTraps = !seeTraps;
+    if( pressed && key == '#' )
+      removeTiles = !removeTiles;
   }
   
   private void drawHUD( GameData data )

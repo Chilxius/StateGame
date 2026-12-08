@@ -206,11 +206,17 @@ class Tile
   public void display( int x, int y )
   {
     //stroke(255);
-    noStroke();
-    //fill( tileColor );
-    //rect( x, y, 64, 64 );
-    if( code != '#' && code != ';' && code != '\'' && code != '-' )
-      image(baseImage,x,y,64,64);
+    if( removeTiles )
+    {
+      noStroke();
+      fill( tileColor );
+      rect( x, y, 64, 64 );
+    }
+    else
+    {
+      if( code != '#' && code != ';' && code != '\'' && code != '-' )
+        image(baseImage,x,y,64,64);
+    }
     if( tileImage != null )
     {
       noTint();

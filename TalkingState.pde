@@ -1,6 +1,6 @@
 class TalkingState implements GameState
 {
-  String guess;
+  String guess = "";
   PImage bgPic;
   //NPC npc;
   
@@ -19,12 +19,14 @@ class TalkingState implements GameState
      rect(data.lilWidth/2, data.lilHeight/2, data.lilWidth - 100, data.lilHeight - 100); //scene
      rect(data.lilWidth/2, data.lilHeight - 300, data.lilWidth - 100, 100); //Quest
      rect(data.lilWidth/2, data.lilHeight - 150, data.lilWidth - 100, 200); //GUess
-     rect(100, data.lilHeight - 150, 2, 30); //Typer
      
-     fill(0); textAlign(CENTER, CENTER); textSize(30);
+     fill(0); textAlign(LEFT, CENTER); textSize(30);
      text("Question: ", 140, data.lilHeight - 300);
      text("I am brown and sticky. What am I?", data.lilWidth/2 - 330, data.lilHeight - 300);
-     //text(guess, data.lilWidth/2 - 330, data.lilHeight - 300);
+     text(guess, 105, data.lilHeight - 150);
+     
+     fill(255);
+     rect(108 + textWidth(guess), data.lilHeight - 150, 2, 30); //Typer
      
      pop();
   }

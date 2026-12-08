@@ -20,13 +20,13 @@ class StateManager
   {
     data = new GameData( applet );
     
-    //state = new IntroScreenState( data );
+    state = new IntroScreenState( data );
     //state = new CharacterEditorState();
     //state = new TitleScreenState();
     //state = new ExploreState( data );
     //state = new MenuState();
     //state = new TrapState( data );
-    state = new TalkingState( data );
+    //state = new TalkingState( data );
   }
   
   public void loadSounds( PApplet applet )

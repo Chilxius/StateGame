@@ -24,12 +24,39 @@ class TalkingState implements GameState
      fill(0); textAlign(CENTER, CENTER); textSize(30);
      text("Question: ", 140, data.lilHeight - 300);
      text("I am brown and sticky. What am I?", data.lilWidth/2 - 330, data.lilHeight - 300);
+     //text(guess, data.lilWidth/2 - 330, data.lilHeight - 300);
      
      pop();
   }
   
-  void keyReact( StateManager manager, boolean pressed ) {}
+  void keyReact( StateManager manager, boolean pressed ) 
+  {
+    if(pressed)
+    {
+      if(key == BACKSPACE && guess.length() != 0)
+      {
+        guess = guess.substring(0, guess.length() - 1);
+      }
+      else if(key == ENTER)
+      {
+        //Check if its the right answer
+      }
+      else if (key != CODED) 
+      {
+        if (isLetter(key) || key == ' ')
+        {
+          guess += key;
+        }
+      }
+    }
+  }
+  
   void mouseReact( StateManager manager, boolean pressed ) {}
   
   void changeState( StateManager manager, GameState newState ) {}
+  
+  boolean isLetter(char k)
+  {
+    return (k >= 'a' && k <= 'z') || (k >= 'A' && k <= 'Z');
+  }
 }

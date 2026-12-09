@@ -91,7 +91,11 @@ class TrapState implements GameState
           manager.data.theCharacter.useItem(item);
           pickedOption = true;
         }
-        else if(i == 3) changeState(manager, manager.previousState);
+        else if(i == 3) 
+        {
+          if(manager.data.theCharacter.HP <= 0) { changeState(manager, new LoseState());       }
+          else                                  { changeState(manager, manager.previousState); }
+        }
       }
     }
     

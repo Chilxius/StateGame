@@ -9,6 +9,7 @@ class TalkingState implements GameState
   TalkingState( GameData data ) 
   {
     npc = data.map.riddles.get(data.theCharacter.position);
+    bgPic = data.trapPics.get("sphinx");
     question = npc.question;
   }
   
@@ -20,28 +21,30 @@ class TalkingState implements GameState
      
      data.setResolution( data.lilWidth, data.lilHeight ); push(); data.applyScale();
      
-     rectMode(CENTER);
+     imageMode(CENTER);
+     //bgPic.resize(data.lilWidth - 100, 100);
+     image(bgPic, data.lilWidth/2, data.lilHeight - 300);
      
-     rect(data.lilWidth/2, data.lilHeight/2, data.lilWidth - 100, data.lilHeight - 100); //scene
+     fill(255);
+     rectMode(CENTER);
+     //rect(data.lilWidth/2, data.lilHeight/2, data.lilWidth - 100, data.lilHeight - 100); //scene
      rect(data.lilWidth/2, data.lilHeight - 300, data.lilWidth - 100, 100); //Quest
      rect(data.lilWidth/2, data.lilHeight - 150, data.lilWidth - 100, 200); //GUess
      
-     fill(0); textAlign(LEFT, CENTER); textSize(30);
-     text("Question: ", 85, data.lilHeight - 320); 
+     fill(0); textAlign(LEFT, TOP); textSize(30);
+     text("Question: ", 85, data.lilHeight - 330); 
      
      rectMode(CORNER);
-     text(question, 225, data.lilHeight - 350, data.lilWidth - 235, 100);
-     
-     text(guess, 105, data.lilHeight - 150);
+     text(question, 225, data.lilHeight - 330, data.lilWidth - 285, 90);
+     text(guess, 105, data.lilHeight - 165);
+     rect(108 + textWidth(guess), data.lilHeight - 165, 2, 30); //Typer
      
      if(tried)
      {
-       if(solved) {text("CORRECT", data.lilWidth/2, data.lilHeight/2);}
-       else       {text("INCORRECT", data.lilWidth/2, data.lilHeight/2);}
+       textAlign(CENTER, CENTER);
+       if(solved) { text("CORRECT", data.lilWidth/2, data.lilHeight/2); }
+       else       { text("INCORRECT", data.lilWidth/2, data.lilHeight/2); }
      }
-     
-     fill(255);
-     rect(108 + textWidth(guess), data.lilHeight - 150, 2, 30); //Typer
      
      pop();
   }

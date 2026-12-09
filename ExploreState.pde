@@ -12,7 +12,7 @@ class ExploreState implements GameState
     data.applyScale();
     
     ghostImages = new ArrayList<GhostImage>();
-    menuButton = new Button( "Menu", 100, 75, 175, 100 );
+    menuButton = new Button( "Menu", data.ritchieWidth-100, 60, 175, 100 );
     
     pop();
   }
@@ -42,7 +42,7 @@ class ExploreState implements GameState
     
     menuButton.drawButton();
     
-    //text( ""+noClip, 50, 50 );
+    text( int(data.theCharacter.position.x + data.theCharacter.position.y)/20 + 1, width-50, 50 );
     
     for( GhostImage ghostImage: ghostImages ) ghostImage.display();
     
@@ -68,6 +68,8 @@ class ExploreState implements GameState
       manager.data.theCharacter.power+=4;
     if( key == ' ' && pressed )
       println( manager.data.theCharacter.position );
+    if( key == '-' && pressed )
+      println( manager.data.theCharacter.HP-- );
     
     //Convert arrows to keys
     if( key == CODED )
@@ -106,11 +108,21 @@ class ExploreState implements GameState
     textSize(data.defaultCharSize*0.75);
     textAlign(LEFT,CENTER);
     
-    //Draw weapon power
+    //Draw health and weapon power
     fill(0);
     noTint();
     push();
-    translate(data.defaultCharSize*1.5,230);
+    translate(data.defaultCharSize*1.5,90);
+    rotate(-QUARTER_PI);
+    square(0,0,data.defaultCharSize*2);
+    int percentSize = int( data.defaultCharSize*1.5 * ( float(data.theCharacter.HP) /data.theCharacter.maxHP ) );
+    rotate(QUARTER_PI);
+    image( data.mapImages.get("heart frame"), 0, 5 );
+    image( data.mapImages.get("heart"), 0, 5, percentSize, percentSize );
+    pop();
+    
+    push();
+    translate(data.defaultCharSize*1.5,240);
     rotate(-QUARTER_PI);
     square(0,0,data.defaultCharSize*2);
     int weaponLevel = max(min(1+data.theCharacter.power/10,10),1);
@@ -135,12 +147,19 @@ class ExploreState implements GameState
       text(": " + data.theCharacter.item.get(hudElements[i]), data.defaultCharSize*1.75, 280+(i+1)*data.defaultCharSize*1.5);
     }
     
-    if( dist( mouseX, mouseY, data.defaultCharSize*1.5, 230 ) < 100 )
+    if( dist( mouseX, mouseY, data.defaultCharSize*1.5, 90 ) < 100 )
+    {
+      noTint();
+      textAlign(CENTER,CENTER);
+      textSize(data.defaultCharSize);
+      text( data.theCharacter.HP, data.defaultCharSize*1.5, 90 );
+    }
+    if( dist( mouseX, mouseY, data.defaultCharSize*1.5, 240 ) < 100 )
     {
       noTint();
       textAlign(CENTER,CENTER);
       textSize(data.defaultCharSize*1.5);
-      text( data.theCharacter.power, data.defaultCharSize*1.5, 230 );
+      text( data.theCharacter.power, data.defaultCharSize*1.5, 240 );
     }
     
     pop();

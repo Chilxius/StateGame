@@ -1,6 +1,7 @@
 class Character
 {
   int HP = 15; //health
+  int maxHP = 15;
   int power = 4;
   //int GP = 0;   //money
   //int LP = 0;   //lockpicks

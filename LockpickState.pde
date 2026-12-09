@@ -111,7 +111,7 @@ class LockpickState implements GameState
     float barSize = 70;
     float targetNode = random(175, 725);
     float spd = 0;
-    float acc = 0.05*(difficulty/2);
+    float acc = 0.05*(difficulty/2.0);
     float friction = 0.97;
     float percentComplete = 0;
     int nextTick = millis() + 50;
@@ -122,11 +122,11 @@ class LockpickState implements GameState
     void display(GameData data)
     {
       //TESTING ONLY
-      background(0);
-      fill(255);
-      text( percentComplete, 50, 300 );
-      text( "Increase: " + (2), 50, 400 );
-      text( "Decrease: " + ((difficulty)), 50, 500 );
+      //background(0);
+      //fill(255);
+      //text( percentComplete, 50, 300 );
+      //text( "Increase: " + (2), 50, 400 );
+      //text( "Decrease: " + ((difficulty)), 50, 500 );
       
       rectMode(CENTER);
       fill(255 - percentComplete*2.56, percentComplete*2.56, 0);

@@ -15,7 +15,8 @@ class IntroScreenState implements GameState
     
     drawGradient( data );
     
-    image( data.introPic, width/2, height/3, 300, 300 );
+    imageMode(CENTER);
+    image( data.introPic, data.ritchieWidth/2, data.ritchieHeight/3, 300, 300 );
     fill(255);
     textSize(75);
     textAlign(CENTER);
@@ -32,9 +33,9 @@ class IntroScreenState implements GameState
     push();
     data.applyScale();
     
-    background(100,50,150);
+    //background(100,50,150);
 
-    data.monsterList.get( monsterLevel ).get( monsterIndex ).showForTesting();
+    //data.monsterList.get( monsterLevel ).get( monsterIndex ).showForTesting();
     
     startButton.drawButton();
     

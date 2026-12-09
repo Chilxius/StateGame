@@ -97,6 +97,7 @@ class GameData
     mapImages.put( "purple button", loadImage( "buttonPurple.png" ) );
     mapImages.put( "pushed purple button", loadImage( "buttonPurplePressed.png" ) );
     mapImages.put( "portcullis", loadImage( "portcullis.png" ) );
+    mapImages.put( "open portcullis", loadImage( "portcullisOpen.png" ) );
     mapImages.put( "wood portcullis", loadImage( "portcullisWood.png" ) );
     mapImages.put( "chest", loadImage( "chestSilver.png" ) );
     mapImages.put( "gold chest", loadImage( "goldChestClosed.png" ) );
@@ -129,6 +130,8 @@ class GameData
     mapImages.put( "weapon8",  loadImage( "swordBlue.png" ) );    mapImages.get("weapon8").resize(int(defaultCharSize*1.5),0);
     mapImages.put( "weapon9",  loadImage( "BarbSkill.png" ) );    mapImages.get("weapon9").resize(int(defaultCharSize*1.5),0);
     mapImages.put( "weapon10", loadImage( "swordAwesome.png" ) ); mapImages.get("weapon10").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "heart",    loadImage( "heartInside.png" ) );       //mapImages.get("heart").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "heart frame",loadImage( "heartFrame.png" ) ); mapImages.get("heart frame").resize(int(defaultCharSize*1.5),0);
     
     //Probably don't need these
     //itemPics.put( "rat", loadImage( "rat.png" ) );

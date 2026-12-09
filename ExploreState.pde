@@ -285,7 +285,7 @@ class ExploreState implements GameState
       {
         manager.data.previousPosition = new PVector( manager.data.character().position.x, manager.data.character().position.y );
         manager.data.character().position = destPos;
-        //changeState( manager, new BattleState(manager.data, (x+y)/2 ) );
+        changeState( manager, new BattleState(manager.data) );
       }
       else
       {

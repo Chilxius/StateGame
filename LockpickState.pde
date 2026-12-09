@@ -48,7 +48,7 @@ class LockpickState implements GameState
     imageMode(CENTER);
     rectMode(CENTER);
     noStroke();
-    fill(#FFFFFF);
+    fill(#8a8a8a);
     rect(data.cartWidth/2, data.cartHeight/2, 50, 550);
     bar.display(data);
     noFill();

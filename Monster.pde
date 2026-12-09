@@ -35,7 +35,15 @@ class Monster
     waste = data[8];
   }
   
-  public int attack()
+  public String attack( int choice )
+  {
+    if( choice < 3 )
+      return attacks[choice];
+    else
+      return waste;
+  }
+  
+  public int attackDamage()
   {
     return int(random(power*0.5,power*1.5));
   }

@@ -1,9 +1,17 @@
 /*
 
-Character - add LAST POSITION varialbe so the player can be sent back if they run from fight/trap
-
-
-
+  Battle
+    Fight
+      Player attacks
+      Check monster dead
+      Monster attacks
+      Check player dead
+    Run
+      Monster attacks
+      Check player dead
+      Run
+    Use potion
+      Full heal
 */
 
 

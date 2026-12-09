@@ -130,7 +130,8 @@ npcs.add( "26|11|A box without hinges, key, or lid. Yet, golden treasure inside 
 npcs.add( "26|17|It gets more wet as it dries.|towel" );
 
 
-
+//Q: What is full of holes but still holds water?
+//A: A sponge.
 
 //mapString += "####################################################################################################";
 //mapString += "#[....#((((#########################################################################################";

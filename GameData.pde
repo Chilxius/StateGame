@@ -149,6 +149,7 @@ class GameData
     trapPics.put( "rockDone",  loadImage( "trapRockDone.png.png" ) );
     trapPics.put( "dartsDone", loadImage( "trapPoisonDone.png.png" ) );
     trapPics.put( "snakeDone", loadImage( "trapSnakeDone.png.png" ) );
+    trapPics.put( "sphinx", loadImage( "blockPath.png" ) );
     
     monsterPics.put( "error", errorPic );
     monsterPics.put( "rat",            loadImage( "rat.png" ) );

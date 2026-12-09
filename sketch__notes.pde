@@ -74,7 +74,9 @@ Carter
   Credits Screen
   Title Screen
   Lockpick Game
+  Battle State
 Lillian
   Button
   Character Editor Screen
+  Riddles
 */

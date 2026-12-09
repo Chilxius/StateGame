@@ -8,9 +8,9 @@ class BattleState implements GameState
   BattleState(GameData data)
   {
     monster = data.map.monsters.get(data.theCharacter.position);
-    attackButton = new Button("Attack", (data.cartWidth/4), data.cartHeight/5, 150, 75);
-    runButton = new Button("Run Away", (data.cartWidth/4)*2, data.cartHeight/5, 150, 75);
-    healButton = new Button("Heal", (data.cartWidth/4)*3, data.cartHeight/5, 150, 75);
+    attackButton = new Button("Attack", (data.cartWidth/4), (data.cartHeight/5)*4, 150, 75);
+    healButton = new Button("Heal", (data.cartWidth/4)*2, (data.cartHeight/5)*4, 150, 75);
+    runButton = new Button("Run Away", (data.cartWidth/4)*3, (data.cartHeight/5)*4, 150, 75);
   }
   void update( GameData data )
   {
@@ -29,7 +29,9 @@ class BattleState implements GameState
     pop();
   }
   void keyReact( StateManager manager, boolean pressed ){}
-  void mouseReact( StateManager manager, boolean pressed ){}
+  void mouseReact( StateManager manager, boolean pressed )
+  {
+  }
   
   void changeState( StateManager manager, GameState newState )
   {

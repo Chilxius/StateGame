@@ -76,7 +76,7 @@ class TrapState implements GameState
       {
         if(i == 0)
         {
-          if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
+          if(random(10) < 4) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           pickedOption = true; 
         }
         else if(i == 1)

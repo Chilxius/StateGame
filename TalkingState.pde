@@ -1,10 +1,16 @@
 class TalkingState implements GameState
 {
+  boolean solved = false, tried = false;
   String guess = "";
+  String question;
   PImage bgPic;
-  //NPC npc;
+  NPC npc;
   
-  TalkingState( GameData data ) {}
+  TalkingState( GameData data ) 
+  {
+    npc = data.map.riddles.get(data.theCharacter.position);
+    question = npc.question;
+  }
   
   void update( GameData data ) {}
   
@@ -21,9 +27,15 @@ class TalkingState implements GameState
      rect(data.lilWidth/2, data.lilHeight - 150, data.lilWidth - 100, 200); //GUess
      
      fill(0); textAlign(LEFT, CENTER); textSize(30);
-     text("Question: ", 140, data.lilHeight - 300);
-     text("I am brown and sticky. What am I?", data.lilWidth/2 - 330, data.lilHeight - 300);
+     text("Question: ", 140, data.lilHeight - 300); //Needs Edit
+     text(question, data.lilWidth/2 - 330, data.lilHeight - 300); //Needs Edit
      text(guess, 105, data.lilHeight - 150);
+     
+     if(tried)
+     {
+       if(solved) {text("CORRECT", data.lilWidth/2, data.lilHeight/2);}
+       else       {text("INCORRECT", data.lilWidth/2, data.lilHeight/2);}
+     }
      
      fill(255);
      rect(108 + textWidth(guess), data.lilHeight - 150, 2, 30); //Typer
@@ -41,7 +53,16 @@ class TalkingState implements GameState
       }
       else if(key == ENTER)
       {
-        //Check if its the right answer
+        if(!solved)
+        {
+          if( npc.answerCorrect(guess) ) {solved = true; tried = true;}
+          else                           {solved = false; tried = true;}
+        }
+        else 
+        {
+          manager.data.map.tiles[(int) manager.data.theCharacter.position.x][(int) manager.data.theCharacter.position.y].clearTile();
+          changeState(manager, manager.previousState);
+        }
       }
       else if (key != CODED) 
       {
@@ -55,7 +76,7 @@ class TalkingState implements GameState
   
   void mouseReact( StateManager manager, boolean pressed ) {}
   
-  void changeState( StateManager manager, GameState newState ) {}
+  void changeState( StateManager manager, GameState newState ) { manager.setState(newState); }
   
   boolean isLetter(char k)
   {

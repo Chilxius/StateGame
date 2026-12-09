@@ -42,7 +42,7 @@ class ExploreState implements GameState
     
     menuButton.drawButton();
     
-    //text( ""+noClip, 50, 50 );
+    text( int(data.theCharacter.position.x + data.theCharacter.position.y)/20, 50, 50 );
     
     for( GhostImage ghostImage: ghostImages ) ghostImage.display();
     

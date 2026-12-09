@@ -91,7 +91,7 @@ class Tile
       else
       {
         tileImage = images.get("portcullis");
-        clearedImage = images.get("door frame");
+        clearedImage = images.get("open portcullis");
       }
       pathable = false;
     }

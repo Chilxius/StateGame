@@ -97,6 +97,7 @@ class GameData
     mapImages.put( "purple button", loadImage( "buttonPurple.png" ) );
     mapImages.put( "pushed purple button", loadImage( "buttonPurplePressed.png" ) );
     mapImages.put( "portcullis", loadImage( "portcullis.png" ) );
+    mapImages.put( "open portcullis", loadImage( "portcullisOpen.png" ) );
     mapImages.put( "wood portcullis", loadImage( "portcullisWood.png" ) );
     mapImages.put( "chest", loadImage( "chestSilver.png" ) );
     mapImages.put( "gold chest", loadImage( "goldChestClosed.png" ) );

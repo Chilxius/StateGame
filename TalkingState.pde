@@ -61,6 +61,7 @@ class TalkingState implements GameState
         else 
         {
           if(solved) { manager.data.map.tiles[(int) manager.data.theCharacter.position.x][(int) manager.data.theCharacter.position.y].clearTile(); }
+          manager.data.theCharacter.position = manager.data.previousPosition;
           changeState(manager, manager.previousState);
         }
       }

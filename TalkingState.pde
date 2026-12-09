@@ -27,8 +27,11 @@ class TalkingState implements GameState
      rect(data.lilWidth/2, data.lilHeight - 150, data.lilWidth - 100, 200); //GUess
      
      fill(0); textAlign(LEFT, CENTER); textSize(30);
-     text("Question: ", 140, data.lilHeight - 300); //Needs Edit
-     text(question, data.lilWidth/2 - 330, data.lilHeight - 300); //Needs Edit
+     text("Question: ", 85, data.lilHeight - 320); 
+     
+     rectMode(CORNER);
+     text(question, 225, data.lilHeight - 350, data.lilWidth - 235, 100);
+     
      text(guess, 105, data.lilHeight - 150);
      
      if(tried)

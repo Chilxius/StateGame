@@ -86,7 +86,7 @@ class Tile
       else if( c < 84 )
       {
         tileImage = images.get("wood portcullis");
-        clearedImage = images.get("door frame");
+        clearedImage = images.get("wood open");
       }
       else
       {

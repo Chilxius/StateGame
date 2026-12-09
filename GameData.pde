@@ -80,6 +80,7 @@ class GameData
     mapImages.put( "blue door",    loadImage( "blueDoor.png" ) );
     mapImages.put( "purple door",  loadImage( "purpleDoor.png" ) );
     mapImages.put( "door frame",   loadImage( "doorOpen.png" ) );
+    mapImages.put( "wood open",    loadImage( "woodOpen.png" ) );
     mapImages.put( "gold frame",   loadImage( "goldFrame.png" ) );
     mapImages.put( "stone button", loadImage( "buttonStone.png" ) );
     mapImages.put( "pushed stone button", loadImage( "buttonStonePressed.png" ) );

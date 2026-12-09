@@ -37,7 +37,7 @@ class Map
   
   public void addNPC( HashMap<String,PImage> images, int x, int y, String q, String a)
   {
-    println( x + " " + y + " " + q + " " + a );
+    //println( x + " " + y + " " + q + " " + a );
     riddles.put( new PVector(x,y), new NPC( q, a ) );
     tiles[x][y].placeSphinx( images );
   }

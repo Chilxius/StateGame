@@ -11,6 +11,6 @@ class NPC
   
   public boolean answerCorrect( String guess )
   {
-    return guess.strip().toLowerCase().equals( guess.toLowerCase() );
+    return guess.strip().toLowerCase().equals( answer.toLowerCase() );
   }
 }

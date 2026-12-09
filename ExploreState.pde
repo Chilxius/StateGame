@@ -42,7 +42,7 @@ class ExploreState implements GameState
     
     menuButton.drawButton();
     
-    text( int(data.theCharacter.position.x + data.theCharacter.position.y)/20, 50, 50 );
+    text( int(data.theCharacter.position.x + data.theCharacter.position.y)/20 + 1, width-50, 50 );
     
     for( GhostImage ghostImage: ghostImages ) ghostImage.display();
     
@@ -68,6 +68,8 @@ class ExploreState implements GameState
       manager.data.theCharacter.power+=4;
     if( key == ' ' && pressed )
       println( manager.data.theCharacter.position );
+    if( key == '-' && pressed )
+      println( manager.data.theCharacter.HP-- );
     
     //Convert arrows to keys
     if( key == CODED )
@@ -113,7 +115,7 @@ class ExploreState implements GameState
     translate(data.defaultCharSize*1.5,90);
     rotate(-QUARTER_PI);
     square(0,0,data.defaultCharSize*2);
-    int percentSize = int( data.defaultCharSize*1.5 * ( data.theCharacter.HP /data.theCharacter.HP ) );
+    int percentSize = int( data.defaultCharSize*1.5 * ( float(data.theCharacter.HP) /data.theCharacter.maxHP ) );
     rotate(QUARTER_PI);
     image( data.mapImages.get("heart frame"), 0, 5 );
     image( data.mapImages.get("heart"), 0, 5, percentSize, percentSize );

@@ -16,7 +16,7 @@ class IntroScreenState implements GameState
     drawGradient( data );
     
     imageMode(CENTER);
-    image( data.introPic, width/2, height/3, 300, 300 );
+    image( data.introPic, data.ritchieWidth/2, data.ritchieHeight/3, 300, 300 );
     fill(255);
     textSize(75);
     textAlign(CENTER);

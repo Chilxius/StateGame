@@ -130,6 +130,8 @@ class GameData
     mapImages.put( "weapon8",  loadImage( "swordBlue.png" ) );    mapImages.get("weapon8").resize(int(defaultCharSize*1.5),0);
     mapImages.put( "weapon9",  loadImage( "BarbSkill.png" ) );    mapImages.get("weapon9").resize(int(defaultCharSize*1.5),0);
     mapImages.put( "weapon10", loadImage( "swordAwesome.png" ) ); mapImages.get("weapon10").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "heart",    loadImage( "heartInside.png" ) );       //mapImages.get("heart").resize(int(defaultCharSize*1.5),0);
+    mapImages.put( "heart frame",loadImage( "heartFrame.png" ) ); mapImages.get("heart frame").resize(int(defaultCharSize*1.5),0);
     
     //Probably don't need these
     //itemPics.put( "rat", loadImage( "rat.png" ) );

@@ -53,14 +53,14 @@ class TalkingState implements GameState
       }
       else if(key == ENTER)
       {
-        if(!solved)
+        if(!tried)
         {
           if( npc.answerCorrect(guess) ) {solved = true; tried = true;}
           else                           {solved = false; tried = true;}
         }
         else 
         {
-          manager.data.map.tiles[(int) manager.data.theCharacter.position.x][(int) manager.data.theCharacter.position.y].clearTile();
+          if(solved) { manager.data.map.tiles[(int) manager.data.theCharacter.position.x][(int) manager.data.theCharacter.position.y].clearTile(); }
           changeState(manager, manager.previousState);
         }
       }

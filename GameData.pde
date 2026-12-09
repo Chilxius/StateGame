@@ -72,7 +72,7 @@ class GameData
     mapImages.put( "stone wall",   loadImage( "wall.png" ) );
     mapImages.put( "tile",         loadImage( "tile2.png" ) );
     mapImages.put( "door",         loadImage( "doorLocked.png" ) );
-    mapImages.put( "water",        loadImage( "water1.png" ) );
+    mapImages.put( "water",        loadImage( "water.png" ) );
     mapImages.put( "sealed door",  loadImage( "doorSealed.png" ) );
     mapImages.put( "red door",     loadImage( "redDoor.png" ) );
     mapImages.put( "yellow door",  loadImage( "yellowDoor.png" ) );

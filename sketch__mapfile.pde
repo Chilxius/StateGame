@@ -129,9 +129,35 @@ npcs.add( "10|14|Though a child could split my hauberk, kings cower before me. D
 npcs.add( "26|11|A box without hinges, key, or lid. Yet, golden treasure inside is hid.|egg" );
 npcs.add( "26|17|It gets more wet as it dries.|towel" );
 
-
+//When the golden crown of youth is spent and his head is white as foam, his hundred children shall depart to seek for themselves a home.
+//dandelion
 //Q: What is full of holes but still holds water?
 //A: A sponge.
+//Q: Who makes it, has no need of it. Who buys it, has no use for it. Who uses it can neither see nor feel it. What is it?
+//A: A coffin.
+//Q: Poor people have it. Rich people need it. If you eat it you die. What is it?
+//A: Nothing.
+//Q: I always reply, though I cannot speak.
+//A: Echo
+//Q: When you stop to look, you can always see me. But if you try to touch me, you can never feel me. Although you walk towards me, I remain the same distance from you. What am I?
+//A: The horizon.
+//Q: What can you put in a bucket to make it weigh less?
+//A: A hole.
+//“What walks on four legs in the morning, two legs at noon, and three legs in the evening?”
+//Man
+//“There is a house. A man enters it blind and comes out of it seeing. What is it?”
+//School
+//men’s hamperer, word’s hinderer, and speeder of speech
+//ale
+//  “Who is the great one that glides o’er the earth, and swallows both waters and woods? The wind he fears, but wights nowise, and seeks to harm the sun.
+//cloud/fog
+//Eight feet it has and four eyes, and its knees are above its belly.
+//spider
+//“What beast is it which brave men shelters? It has a bloody back and wards off blows, goes against spears, life-giving to some. Against lords’ left hand it lays its body.
+//shield
+//“Who is the one that in the ashpit sleeps: and is only struck out of stone? Neither father nor mother has the greedy fiend—there he wants to live his life.
+//fire/spark
+
 
 //mapString += "####################################################################################################";
 //mapString += "#[....#((((#########################################################################################";

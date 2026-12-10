@@ -157,6 +157,30 @@ npcs.add( "26|17|It gets more wet as it dries.|towel" );
 //shield
 //“Who is the one that in the ashpit sleeps: and is only struck out of stone? Neither father nor mother has the greedy fiend—there he wants to live his life.
 //fire/spark
+//Who makes it, has no need of it. Who buys it, has no use for it. Who uses it can neither see nor feel it.
+//coffin
+//The wealthy need it, the poor have it, if you eat it you shall die.
+//nothing
+//A wonderful warrior exists on earth.
+  //Two dumb creatures make him grow bright between them.
+  //Enemies use him against one another.
+  //His strength is fierce but a woman can tame him.
+  //He will meekly serve both men and women
+  //If they know the trick of looking after him
+  //And feeding him properly.
+  //He makes people happy.
+  //He makes their lives better.
+  //But if they let him grow proud
+  //This ungrateful friend soon turns against them.
+//fire
+//Thirty white horses on a red hill, First they champ, Then they stamp, Then they stand still.
+//teeth
+//Voiceless it cries, Wingless flutters, Toothless bites, Mouthless mutters.
+//wind
+//If a man carried my burden, He would break his back. I am not rich, But leave silver in my track.
+//snail
+//Each morning I appear To lie at your feet, All day I will follow No matter how fast you run, Yet I nearly perish In the midday sun.
+//shadow
 
 
 //mapString += "####################################################################################################";

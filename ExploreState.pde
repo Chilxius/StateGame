@@ -281,12 +281,12 @@ class ExploreState implements GameState
         manager.data.trapType = manager.data.map.tiles[int(destPos.x)][int(destPos.y)].code;
         changeState( manager, new TrapState(manager.data, manager.data.trapType) );
       }
-      else if( manager.data.map.tiles[int(destPos.x)][int(destPos.y)].isMonster() )
-      {
-        manager.data.previousPosition = new PVector( manager.data.character().position.x, manager.data.character().position.y );
-        manager.data.character().position = destPos;
-        changeState( manager, new BattleState(manager.data) );
-      }
+      //else if( manager.data.map.tiles[int(destPos.x)][int(destPos.y)].isMonster() )
+      //{
+      //  manager.data.previousPosition = new PVector( manager.data.character().position.x, manager.data.character().position.y );
+      //  manager.data.character().position = destPos;
+      //  changeState( manager, new BattleState(manager.data) );
+      //}
       else
       {
         manager.data.character().position = destPos;
@@ -311,6 +311,17 @@ class ExploreState implements GameState
   {
     if( menuButton.isButtonUsed(pressed, manager.data.mX(), manager.data.mY() ) )
       manager.setState( new MenuState( manager.data ) );
+      
+    //Use health potion
+    if( pressed && manager.data.theCharacter.HP < manager.data.theCharacter.maxHP && (dist(manager.data.defaultCharSize,375,mouseX,mouseY) < manager.data.defaultCharSize-5 || dist(manager.data.defaultCharSize*1.5,90,mouseX,mouseY) < manager.data.defaultCharSize*1.5 ) )
+    {
+      if( manager.data.theCharacter.hasItem("healthpotion") )
+      {
+        manager.data.theCharacter.useItem("healthpotion");
+        manager.data.theCharacter.HP = manager.data.theCharacter.maxHP;
+        manager.data.sfx.get("gulp").play(); //Gave strange issues previously
+      }
+    }
   }
   
   void changeState( StateManager manager, GameState newState ){manager.setState( newState );}

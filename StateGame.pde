@@ -9,7 +9,7 @@ void setup()
   fullScreen();
   imageMode(CENTER);
   dao = new DataAccessObject();
-  manager = new StateManager(this);
+  manager = new StateManager(this); println(manager.data.sfx); manager.data.sfx.get("gulp").play();
 }
 
 void draw()

@@ -219,6 +219,7 @@ class GameData
     sfx.put( "button", new SoundFile(applet, "button.mp3") );
     sfx.put( "glass", new SoundFile(applet, "glass.mp3") );
     sfx.put( "gate", new SoundFile(applet, "gate.wav") );
+    sfx.put( "gulp", new SoundFile(applet, "gulp.mp3") );
   }
   
   public PVector charPos()

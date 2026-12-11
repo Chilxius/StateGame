@@ -60,16 +60,16 @@ class ExploreState implements GameState
     //  manager.data.sfx.get("jiggle").play();
     //if( pressed && key == '3' )
     //  manager.data.sfx.get("lock").play();
-    if( key == '?' )
-      manager.setState( new WinState() );
+    //if( key == '?' )
+    //  manager.setState( new WinState() );
     if( key == '/' )
       manager.setState( new LoseState() );
-    if( key == '+' && pressed )
-      manager.data.theCharacter.power+=4;
-    if( key == ' ' && pressed )
-      println( manager.data.theCharacter.position );
-    if( key == '-' && pressed )
-      println( manager.data.theCharacter.HP-- );
+    //if( key == '+' && pressed )
+    //  manager.data.theCharacter.power+=4;
+    //if( key == ' ' && pressed )
+    //  println( manager.data.theCharacter.position );
+    //if( key == '-' && pressed )
+    //  println( manager.data.theCharacter.HP-- );
     
     //Convert arrows to keys
     if( key == CODED )

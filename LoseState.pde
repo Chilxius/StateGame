@@ -4,16 +4,17 @@ class LoseState implements GameState
   PVector ratPos;
   PVector ratSpd;
   ArrayList<String> taunts = new ArrayList<String>();
-  String [] answers = {"SPATULA","HANDSOME RAT","PINECONE","THUMB","UPSIDE DOWN","PORRIDGE","PLEASE","CHEESE","MOO"};
-  String [] buttonText = {"You win.","I surrender.","Fat Rat is\nthe best.","Fat Rat is\nso handsome.","[LOSER BUTTON]","Rage quit.","Ratz rool,\nhumanz drool.","Click here to\nwin the game!"};
+  String [] answers = {"SPATULA", "HANDSOME RAT", "PINECONE", "THUMB", "UPSIDE DOWN", "PORRIDGE", "PLEASE", "CHEESE", "MOO"};
+  String [] buttonText = {"He wins.","He always wins.","I surrender.","Fat Rat is\nthe best.","Fat Rat is\nso handsome.","[LOSER BUTTON]", "Rage quit.","Ratz rool,\nhumanz drool.","Click here to\nwin the game!","Click me! Do it!\nI dare you, coward!","DESTROY\nUNIVERSE","I'M NOT WORTHY\nI'M NOT WORTHY"};
+    
   int currentTaunt = int(random(10));
-  
+
   LoseState()
   {
     quitButton = new Button( buttonText[int(random(buttonText.length))], random(width), random(height), 200, 125 );
     ratPos = new PVector( random(width), random(height) );
-    ratSpd = new PVector( random(-5,5), random(-5,5) );
-    
+    ratSpd = new PVector( random(-5, 5), random(-5, 5) );
+
     taunts.add( "Loser!" );
     taunts.add( "Fat Rat always wins!" );
     taunts.add( "Welcome to your doom!" );
@@ -35,46 +36,47 @@ class LoseState implements GameState
     taunts.add( "Having trouble?\nGood." );
     taunts.add( "The answer to the sphinx's riddle is: " + answers[int(random(answers.length))] );
   }
-  
+
   void update( GameData data )
   {
     ratPos.x += ratSpd.x;
     ratPos.y += ratSpd.y;
-    if( ratPos.x > width || ratPos.x < 0 )
+    if ( ratPos.x > width || ratPos.x < 0 )
     {
       ratSpd.x *= -1;
       currentTaunt = int(random(taunts.size()));
     }
-    if( ratPos.y > height || ratPos.y < 0 )
+    if ( ratPos.y > height || ratPos.y < 0 )
     {
       ratSpd.y *= -1;
       currentTaunt = int(random(taunts.size()));
     }
   }
-  
+
   void display( GameData data )
   {
     data.setResolution( data.ritchieWidth, data.ritchieHeight );
     push();
     data.applyScale();
-    
-    background(150,0,50);
+
+    background(150, 0, 50);
     quitButton.drawButton();
-    textAlign(CENTER,CENTER);
+    textAlign(CENTER, CENTER);
     textSize(75);
     fill(255);
     text(taunts.get(currentTaunt), data.ritchieWidth/2, data.ritchieHeight/2);
     //text(taunts.get(11), data.ritchieWidth/2, data.ritchieHeight/2);
     image( data.introPic, ratPos.x, ratPos.y );
-    
+
     pop();
   }
-  void keyReact( StateManager manager, boolean pressed ){}
+  
+  void keyReact( StateManager manager, boolean pressed ) {}
   void mouseReact( StateManager manager, boolean pressed )
   {
-    if( quitButton.isButtonUsed(pressed, manager.data.mX(), manager.data.mY() ) )
+    if ( quitButton.isButtonUsed(pressed, manager.data.mX(), manager.data.mY() ) )
       exit();
   }
-  
-  void changeState( StateManager manager, GameState newState ){}
+
+  void changeState( StateManager manager, GameState newState ) {}
 }

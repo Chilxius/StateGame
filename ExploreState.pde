@@ -62,8 +62,8 @@ class ExploreState implements GameState
     //  manager.data.sfx.get("lock").play();
     //if( key == '?' )
     //  manager.setState( new WinState() );
-    if( key == '/' )
-      manager.setState( new LoseState() );
+    //if( key == '/' )
+    //  manager.setState( new LoseState() );
     //if( key == '+' && pressed )
     //  manager.data.theCharacter.power+=4;
     //if( key == ' ' && pressed )

@@ -65,7 +65,7 @@ class BattleState implements GameState
       
       if (attackStage == 0)
       {
-        int damage = (int)(character.power*random(0.8,1.4));
+        int damage = (int)(character.power*random(0.8,1.4)) - monster.difficulty; //just added damage reduction - not tested yet
         battleText = "Dealt " + damage + " damage!";
         words.add( new GhostWord( -damage, data.cartWidth/2, data.cartHeight/3, false ) );
         monster.health-=damage;

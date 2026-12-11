@@ -108,7 +108,7 @@ class LockpickState implements GameState
   {
     float yPos = 450;
     int difficulty = (manager.data.dangerLevel()/2)+1;
-    float barSize = 70;
+    float barSize = 90;
     float targetNode = random(175, 725);
     float spd = 0;
     float acc = 0.05*(difficulty/2.0);

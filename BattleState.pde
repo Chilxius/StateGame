@@ -11,6 +11,7 @@ class BattleState implements GameState
   int attackStage = 0;
   boolean monsterDead;
   boolean characterDead;
+  ArrayList<GhostWord> words = new ArrayList<GhostWord>();
   
   BattleState(GameData data)
   {
@@ -30,11 +31,16 @@ class BattleState implements GameState
     else
     {
       battleText += monster.attacks[choice];
-      character.changeHealth(-monster.attackDamage());
+      int damage = -monster.attackDamage();
+      character.changeHealth(damage);
+      words.add( new GhostWord( damage, manager.data.defaultCharSize*1.5, manager.data.defaultCharSize*1.5, false ) );
     }
   }
   void update( GameData data )
   {
+    for( GhostWord w: words )
+      w.update();
+      
     if (millis() < nextTick)
         return;
       
@@ -45,8 +51,13 @@ class BattleState implements GameState
     if(monsterDead)
     {
       data.map.tiles[(int)character.position.x][(int)character.position.y].clearTile();
-      character.maxHP += monster.difficulty;
-      character.HP += monster.difficulty;
+      //Added this to help with balance, moved to below
+      //if( character.maxHP < monster.difficulty * 30 )
+      //{
+      //  character.maxHP += monster.difficulty;
+      //  character.HP += monster.difficulty;
+      //  words.add( new GhostWord( monster.difficulty, data.defaultCharSize*1.5, data.defaultCharSize*1.5, true ) );
+      //}
       manager.setState(new ExploreState(data));
     }
     if (attacking)
@@ -56,15 +67,22 @@ class BattleState implements GameState
       {
         int damage = (int)(character.power*random(0.8,1.4));
         battleText = "Dealt " + damage + " damage!";
+        words.add( new GhostWord( -damage, data.cartWidth/2, data.cartHeight/3, false ) );
         monster.health-=damage;
         nextTick = millis() + 1000;
         attackStage = 1;
-        if(monster.health <= 0)
+        if(monster.health <= 0) //Killed Monster
         {
           monsterDead = true;
           attacking = false;
           attackStage = 0;
           battleText += "\n" + monster.name + " perishes";
+          if( character.maxHP < monster.difficulty * 30 )
+          {
+            character.maxHP += monster.difficulty;
+            character.HP += monster.difficulty;
+            words.add( new GhostWord( monster.difficulty, data.defaultCharSize*1.5, data.defaultCharSize*1.5, true ) );
+          }
         }
       }
       else if (attackStage == 1 && !monsterDead)
@@ -84,6 +102,7 @@ class BattleState implements GameState
     data.setResolution( data.cartWidth, data.cartHeight );
     push();
     data.applyScale();
+    
     fill(255);
     textAlign(CENTER);
     textSize(65);
@@ -101,7 +120,7 @@ class BattleState implements GameState
     translate(data.defaultCharSize*1.5,90);
     rotate(-QUARTER_PI);
     square(0,0,data.defaultCharSize*2);
-    int percentSize = int( data.defaultCharSize*1.5 * ( float(data.theCharacter.HP) /data.theCharacter.maxHP ) );
+    int percentSize = max(0,int( data.defaultCharSize*1.5 * ( float(data.theCharacter.HP) /data.theCharacter.maxHP ) ) );
     rotate(QUARTER_PI);
     image( data.mapImages.get("heart frame"), 0, 5 );
     image( data.mapImages.get("heart"), 0, 5, percentSize, percentSize );
@@ -115,7 +134,8 @@ class BattleState implements GameState
     image( data.mapImages.get("weapon"+weaponLevel), 0, 0 );
     pop();
     
-    
+    for( GhostWord w: words )
+      w.display();
     
     pop();
   }
@@ -146,5 +166,37 @@ class BattleState implements GameState
   void changeState( StateManager manager, GameState newState )
   {
     manager.setState(newState);
+  }
+  
+  class GhostWord
+  {
+    PVector position;
+    int timer;
+    int movement;
+    int value;
+    
+    GhostWord( int v, float x, float y, boolean up )
+    {
+      value = v;
+      position = new PVector( x, y );
+      timer = 500;
+      movement = up?-1:1;
+    }
+    
+    void update()
+    {
+      position.y += movement;
+      timer-=5;
+    }
+    
+    void display()
+    {
+      push();
+      textSize(50);
+      textAlign(CENTER,CENTER);
+      fill(255,timer);
+      text( (value>0?"+":"") + value, position.x, position.y );
+      pop();
+    }
   }
 }

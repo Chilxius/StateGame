@@ -123,8 +123,8 @@ mapString += "##################################################################
 
 npcs.add( "7|4|I have a long neck and a million legs. I eat the maid's life.|broom" );
 npcs.add( "15|7|I have a mouth but never eat. I have bed but never sleep.|river" );
-npcs.add( "2|14|Thousands store up gold within this house, but no one counts it. Spears beyond counting guard this house, but no man wards it.|beehive" );
-npcs.add( "10|14|Though a child could split my hauberk, kings cower before me. Death is always behind me.|scorpion" );
+npcs.add( "10|14|Thousands store up gold within this house, but no one counts it. Spears beyond counting guard this house, but no man wards it.|beehive" );
+npcs.add( "2|14|Though a child could split my hauberk, kings cower before me. Death is always behind me.|scorpion" );
 
 npcs.add( "26|11|A box without hinges, key, or lid. Yet, golden treasure inside is hid.|egg" );
 npcs.add( "26|17|It gets more wet as it dries.|towel" );

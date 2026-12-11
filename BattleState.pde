@@ -132,6 +132,7 @@ class BattleState implements GameState
       {
         manager.data.theCharacter.HP = manager.data.theCharacter.maxHP;
         manager.data.theCharacter.useItem("healthpotion");
+        manager.data.sfx.get("gulp").play();
         battleText = "Feeling Refreshed";
       }
     }

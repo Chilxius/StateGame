@@ -1,8 +1,7 @@
 class CharacterEditorState implements GameState
 {                           
   ArrayList<Button> buttons = new ArrayList<Button>();
-  int xMid;
-  int yMid;
+  int xMid, yMid;
   
   color[] colorPalette = { // 1. SKIN
                            #FFE7D1, #F5CFAF, #E5B288, #C98E63, #A36842, #7A4829, #4A2918,
@@ -39,13 +38,11 @@ class CharacterEditorState implements GameState
     
     rectMode(CENTER);
     
-    fill(#545C52);
-    stroke(#414740);
-    strokeWeight(10);
-    rect(xMid, 73, data.lilWidth - 10, 140);
+    fill(#545C52); stroke(#414740); strokeWeight(10);
+    rect(xMid, 73, data.lilWidth - 10, 140); 
     rect(xMid, data.lilHeight - 78, data.lilWidth - 10, 150);
-    line(xMid - 175, 0, xMid - 175, data.lilHeight);
-    line(xMid + 400, 0, xMid + 400, data.lilHeight);
+    line(xMid - 175, 150, xMid - 175, data.lilHeight - 155); 
+    line(xMid + 400, 150, xMid + 400, data.lilHeight - 155);
     
     image(data.stagePic, xMid + 110, yMid + 20, 500, 580);
     

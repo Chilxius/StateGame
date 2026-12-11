@@ -27,7 +27,7 @@ class TrapState implements GameState
   
   void display( GameData data ) 
   {
-    background(#1c1f1c);
+    background(#292e28);
     
     data.setResolution( data.lilWidth, data.lilHeight ); push(); data.applyScale();
     
@@ -35,10 +35,7 @@ class TrapState implements GameState
     if(!pickedOption)
     {
       for(int i = 0; i < buttons.size() - 1; i++) { buttons.get(i).drawButton(); }
-    
-      fill(#545C52);
-      stroke(#545C52);
-      rectMode(CENTER);
+      
       image(trapPic, lWidth/2, lHeight/2 - 100);
     }
     else if(run)
@@ -76,12 +73,12 @@ class TrapState implements GameState
       {
         if(i == 0)
         {
-          if(random(10) < 4) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
+          if(random(10) < 5) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           pickedOption = true; 
         }
         else if(i == 1)
         {
-          if(random(10) < 1) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
+          if(random(10) < 2) { damaged = true; manager.data.theCharacter.changeHealth(-5);}
           manager.data.theCharacter.position.set(manager.data.previousPosition);
           pickedOption = true; run = true;
         }

@@ -29,7 +29,7 @@ class Button
     text = "";
     roundness = 10;
     pressed = false;
-    textColor = color(10);
+    textColor = color(#5c5549);
   }
   
   public Button(String t, float x, float y, float w, float h)
@@ -40,7 +40,7 @@ class Button
     
     roundness = 10;
     pressed = false;
-    textColor = color(10);
+    textColor = color(#5c5549);
     olColor = color(#a1957f); flColor = color(#E7DECD); baseFlColor = flColor;
   }
   
@@ -51,7 +51,7 @@ class Button
     
     roundness = 10;
     pressed = false;
-    textColor = color(10);
+    textColor = color(#5c5549);
     bWidth = 100; bHeight = 50;
     olColor = color(#a1957f); flColor = color(#E7DECD); baseFlColor = flColor;
   }

@@ -1,8 +1,7 @@
 class TalkingState implements GameState
 {
   boolean solved = false, tried = false;
-  String guess = "";
-  String question;
+  String question, guess = "";
   PImage bgPic;
   NPC npc;
   
@@ -11,39 +10,58 @@ class TalkingState implements GameState
     npc = data.map.riddles.get(data.theCharacter.position);
     bgPic = data.trapPics.get("sphinx");
     question = npc.question;
+    
+    bgPic.resize(data.lilWidth - 100, data.lilHeight + 160);
   }
   
   void update( GameData data ) {}
   
   void display( GameData data ) 
   {
-     background(#1c1f1c);
+     background(#292e28);
      
      data.setResolution( data.lilWidth, data.lilHeight ); push(); data.applyScale();
      
      imageMode(CENTER);
-     //bgPic.resize(data.lilWidth - 100, 100);
-     image(bgPic, data.lilWidth/2, data.lilHeight - 300);
+     image(bgPic, data.lilWidth/2, data.lilHeight/2 - 150);
      
-     fill(255);
-     rectMode(CENTER);
-     //rect(data.lilWidth/2, data.lilHeight/2, data.lilWidth - 100, data.lilHeight - 100); //scene
+     rectMode(CENTER); noFill(); stroke(#a1957f); strokeWeight(10);
+     rect(data.lilWidth/2, data.lilHeight/2 - 150, data.lilWidth - 100, data.lilHeight/2 + 85);
+     
+     fill(#E7DECD);
      rect(data.lilWidth/2, data.lilHeight - 300, data.lilWidth - 100, 100); //Quest
      rect(data.lilWidth/2, data.lilHeight - 150, data.lilWidth - 100, 200); //GUess
      
-     fill(0); textAlign(LEFT, TOP); textSize(30);
+     textAlign(LEFT, TOP); rectMode(CORNER); fill(#5c5549); textSize(30);
      text("Question: ", 85, data.lilHeight - 330); 
-     
-     rectMode(CORNER);
      text(question, 225, data.lilHeight - 330, data.lilWidth - 285, 90);
-     text(guess, 105, data.lilHeight - 165);
-     rect(108 + textWidth(guess), data.lilHeight - 165, 2, 30); //Typer
+     
+     textSize(60); textAlign(LEFT, CENTER);
+     text(guess, 85, data.lilHeight - 150);
+     
+     if (millis() % 1000 < 500) 
+     {
+       fill(#E7DECD); strokeWeight(2);
+       rect(90 + textWidth(guess), data.lilHeight - 178, 3, 50); // Typer
+     }
      
      if(tried)
      {
-       textAlign(CENTER, CENTER);
-       if(solved) { text("CORRECT", data.lilWidth/2, data.lilHeight/2); }
-       else       { text("INCORRECT", data.lilWidth/2, data.lilHeight/2); }
+       textAlign(CENTER, CENTER); fill(#E7DECD); strokeWeight(10);
+       
+       triangle(data.lilWidth/2 + 400, data.lilHeight/2 - 250, data.lilWidth/2 + 460, data.lilHeight/2 - 220, data.lilWidth/2 + 390, data.lilHeight/2 - 200);
+       ellipse(data.lilWidth/2 + 525, data.lilHeight/2 - 300, 300, 200);
+       
+       noStroke();
+       triangle(data.lilWidth/2 + 400, data.lilHeight/2 - 250, data.lilWidth/2 + 460, data.lilHeight/2 - 220, data.lilWidth/2 + 390, data.lilHeight/2 - 200);
+       ellipse(data.lilWidth/2 + 525, data.lilHeight/2 - 300, 300, 200);
+       
+       textSize(50); fill(#a1957f); strokeWeight(2);
+       
+       if (millis() % 800 < 500) { fill(#5c5549); strokeWeight(2); }
+       
+       if(solved) { text("CORRECT", data.lilWidth/2 + 525, data.lilHeight/2 - 300); }
+       else       { text("INCORRECT", data.lilWidth/2 + 525, data.lilHeight/2 - 300); }
      }
      
      pop();
@@ -53,11 +71,7 @@ class TalkingState implements GameState
   {
     if(pressed)
     {
-      if(key == BACKSPACE && guess.length() != 0)
-      {
-        guess = guess.substring(0, guess.length() - 1);
-      }
-      else if(key == ENTER)
+      if(key == ENTER)
       {
         if(!tried)
         {
@@ -71,11 +85,18 @@ class TalkingState implements GameState
           changeState(manager, manager.previousState);
         }
       }
-      else if (key != CODED) 
+      if(!tried)
       {
-        if (isLetter(key) || key == ' ')
+        if(key == BACKSPACE && guess.length() != 0)
         {
-          guess += key;
+          guess = guess.substring(0, guess.length() - 1);
+        }
+        if(!(guess.length() >= 59))
+        {
+          if (key != CODED) 
+          {
+            if (isLetter(key) || key == ' ') { guess += key; }
+          }
         }
       }
     }

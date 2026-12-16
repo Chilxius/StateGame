@@ -41,12 +41,12 @@ class LoseState implements GameState
   {
     ratPos.x += ratSpd.x;
     ratPos.y += ratSpd.y;
-    if ( ratPos.x > width || ratPos.x < 0 )
+    if ( ratPos.x > data.ritchieWidth || ratPos.x < 0 )
     {
       ratSpd.x *= -1;
       currentTaunt = int(random(taunts.size()));
     }
-    if ( ratPos.y > height || ratPos.y < 0 )
+    if ( ratPos.y > data.ritchieHeight || ratPos.y < 0 )
     {
       ratSpd.y *= -1;
       currentTaunt = int(random(taunts.size()));

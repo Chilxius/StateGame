@@ -1,9 +1,9 @@
 class TalkingState implements GameState
 {
-  boolean solved = false, tried = false;
-  String question, guess = "";
-  PImage bgPic;
-  NPC npc;
+  private boolean solved = false, tried = false;
+  private String question, guess = "";
+  private PImage bgPic;
+  private NPC npc;
   
   TalkingState( GameData data ) 
   {

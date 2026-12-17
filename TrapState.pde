@@ -1,11 +1,11 @@
 class TrapState implements GameState
 {
   //Variables
-  ArrayList<Button> buttons = new ArrayList<Button>();
-  boolean pickedOption, damaged, noItem, run;
-  String action = "avoid", item;
-  PImage trapPic, outcomePic;
-  int lHeight, lWidth;
+  private ArrayList<Button> buttons = new ArrayList<Button>();
+  private boolean pickedOption, damaged, noItem, run;
+  private String action = "avoid", item;
+  private PImage trapPic, outcomePic;
+  private int lHeight, lWidth;
   
   //Constructor
   TrapState(GameData data, char code)

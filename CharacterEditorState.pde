@@ -1,9 +1,9 @@
 class CharacterEditorState implements GameState
 {                           
-  ArrayList<Button> buttons = new ArrayList<Button>();
-  int xMid, yMid;
+  private ArrayList<Button> buttons = new ArrayList<Button>();
+  private int xMid, yMid;
   
-  color[] colorPalette = { // 1. SKIN
+  private color[] colorPalette = { // 1. SKIN
                            #FFE7D1, #F5CFAF, #E5B288, #C98E63, #A36842, #7A4829, #4A2918,
                            #9BB58E, #5C8252, #78A8C8, #9D82C4, #CC6666, #E0C870, #7E848C,
                            // 2. HAIR

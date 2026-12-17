@@ -45,7 +45,7 @@ class Monster
   
   public int attackDamage()
   {
-    return int(random(power*0.5,power*1.5));
+    return max(0,int(random(power*0.5,power*1.5)))+difficulty;
   }
   
   public String toString()

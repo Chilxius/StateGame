@@ -22,7 +22,7 @@ class MapData
   {
 mapString += "###########################################-#######--###############################################";
 mapString += "#;'''';';##############!.....)###...^..%%%b-#%.y####--##------##-----#}.#....~~.~~.......~~######!.#";
-mapString += "#'''''';;.F..%.%%.%..#####@######.####------#.#Y#####----....-------###.#~~......~~...~~......###^.#";
+mapString += "#'''''';;.F..%.%%....#####@######.####------#.#Y#####----....-------###.#~~......~~...~~......###^.#";
 mapString += "#';'--'';#####G##G##.##%%%%%%%###.B.!---#####%....%#####......#''-###.......~~.......~~..~~##..##..#";
 mapString += "##@#--#.######....##.##%%%.%%%###.##---########Y##.#####..##..#####...########################..#.##";
 mapString += "##.#--#.####!^.#####.##%%...%%@...B)----###%......%#####.####.####..###.......====.........####...##";
@@ -123,8 +123,8 @@ mapString += "##################################################################
 
 npcs.add( "7|4|I have a long neck and a million legs. I eat the maid's life.|broom" );
 npcs.add( "15|7|I have a mouth but never eat. I have bed but never sleep.|river" );
-npcs.add( "2|14|Thousands store up gold within this house, but no one counts it. Spears beyond counting guard this house, but no man wards it.|beehive" );
-npcs.add( "10|14|Though a child could split my hauberk, kings cower before me. Death is always behind me.|scorpion" );
+npcs.add( "10|14|Thousands store up gold within this house, but no one counts it. Spears beyond counting guard this house, but no man wards it.|beehive" );
+npcs.add( "2|14|Though a child could split my hauberk, kings cower before me. Death is always behind me.|scorpion" );
 
 npcs.add( "26|11|A box without hinges, key, or lid. Yet, golden treasure inside is hid.|egg" );
 npcs.add( "26|17|It gets more wet as it dries.|towel" );
@@ -140,12 +140,14 @@ npcs.add( "71|20|Voiceless it cries, wingless flutters, toothless bites, mouthle
 npcs.add( "80|22|Each morning I appear to lie at your feet, all day I will follow even if you run, yet do I perish in midday sun.|shadow" );
 npcs.add( "89|20|There is a house. A man enters it blind and comes out of it seeing.|school" );
 
-//When the golden crown of youth is spent and his head is white as foam, his hundred children shall depart to seek for themselves a home.
-//dandelion
-//Q: What is full of holes but still holds water?
-//A: A sponge.
-//Q: Who makes it, has no need of it. Who buys it, has no use for it. Who uses it can neither see nor feel it. What is it?
-//A: A coffin.
+//What is the answer to FatRat's riddle?
+//Spatula
+  //When the golden crown of youth is spent and his head is white as foam, his hundred children shall depart to seek for themselves a home.
+  //dandelion
+  //Q: What is full of holes but still holds water?
+  //A: A sponge.
+  //Q: Who makes it, has no need of it. Who buys it, has no use for it. Who uses it can neither see nor feel it. What is it?
+  //A: A coffin.
 //Q: Poor people have it. Rich people need it. If you eat it you die. What is it?
 //A: Nothing.
 //Q: I always reply, though I cannot speak.

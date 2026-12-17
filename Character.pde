@@ -26,7 +26,7 @@ class Character
     item.put("antidote",0);
     item.put("rat",0);
     item.put("lockpick",0);
-    item.put("healthpotion",0);
+    item.put("healthpotion",1);
   }
   
   private color hairColor = color(int(random(255)),int(random(255)),int(random(255)));

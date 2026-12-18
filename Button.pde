@@ -139,10 +139,5 @@ class Button
   
   //Getter Methods
   color getFillColor() { return baseFlColor; }
-  color getOutlineColor() { return olColor; }
   String getText() { return text; }
-  
-  //Changer Methods
-  void changeColor(color fC, color oC) { olColor = oC; flColor = fC; baseFlColor = fC; }
-  void changeRoundness(float newRoundness) { roundness = newRoundness; }
 }
